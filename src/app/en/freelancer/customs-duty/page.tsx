@@ -6,6 +6,7 @@ import { asBlocks } from "@/lib/content/types";
 import { getCustomsDuty } from "@/lib/rates";
 import Calculator from "./Calculator";
 import ShareButtons from "@/components/ShareButtons";
+import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
   title: "Overseas Purchase Customs Duty Calculator",
@@ -27,6 +28,8 @@ export default function CustomsDutyPageEn() {
           vatRatePercent: (rates.vatRate * 100).toFixed(0),
         })}
       </section>
+
+      <AdUnit />
 
       <Calculator rates={rates} />
 

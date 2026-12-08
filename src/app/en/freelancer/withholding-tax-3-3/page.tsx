@@ -6,6 +6,7 @@ import { renderBlocks } from "@/lib/content/renderBlocks";
 import { asBlocks } from "@/lib/content/types";
 import Calculator from "./Calculator";
 import ShareButtons from "@/components/ShareButtons";
+import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
   title: "3.3% Withholding Tax Calculator",
@@ -23,6 +24,8 @@ export default function WithholdingTax33PageEn() {
       <section className="prose prose-zinc mt-6 max-w-none dark:prose-invert">
         {renderBlocks(asBlocks(content))}
       </section>
+
+      <AdUnit />
 
       <Calculator rates={rates} />
 

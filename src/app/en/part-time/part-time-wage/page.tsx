@@ -11,6 +11,7 @@ import {
 } from "@/lib/rates";
 import Calculator from "./Calculator";
 import ShareButtons from "@/components/ShareButtons";
+import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
   title: "Part-Time Wage Calculator",
@@ -38,6 +39,8 @@ export default function PartTimeWagePageEn() {
           incomeTaxThreshold: `₩${incomeTaxWithholding.singleHouseholdZeroTaxMonthlyThreshold.toLocaleString()}`,
         })}
       </section>
+
+      <AdUnit />
 
       <Calculator
         minimumWage={minimumWage.hourly}

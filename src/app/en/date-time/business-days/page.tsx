@@ -6,6 +6,7 @@ import { asBlocks } from "@/lib/content/types";
 import { getAllHolidays } from "@/lib/rates";
 import Calculator from "./Calculator";
 import ShareButtons from "@/components/ShareButtons";
+import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
   title: "Business Days Calculator",
@@ -23,6 +24,8 @@ export default function BusinessDaysPageEn() {
       <section className="prose prose-zinc mt-6 max-w-none dark:prose-invert">
         {renderBlocks(asBlocks(content), { holidayYear: holidayData.years.join(", ") })}
       </section>
+
+      <AdUnit />
 
       <Calculator holidays={holidayData.holidays} coveredYears={holidayData.years} />
 

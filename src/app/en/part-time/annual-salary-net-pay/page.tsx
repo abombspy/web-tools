@@ -12,6 +12,7 @@ import {
 } from "@/lib/rates";
 import Calculator from "./Calculator";
 import ShareButtons from "@/components/ShareButtons";
+import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
   title: "Annual Salary Take-Home Calculator",
@@ -47,6 +48,8 @@ export default function AnnualSalaryNetPayPageEn() {
           employmentInsuranceRate: `${(socialInsurance.employmentInsurance.employeeRate * 100).toFixed(1)}%`,
         })}
       </section>
+
+      <AdUnit />
 
       <Calculator rates={rates} />
 

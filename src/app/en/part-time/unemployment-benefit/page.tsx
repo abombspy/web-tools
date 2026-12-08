@@ -6,6 +6,7 @@ import { asBlocks } from "@/lib/content/types";
 import { currentRateYear, getMinimumWage, getUnemploymentBenefit } from "@/lib/rates";
 import Calculator from "./Calculator";
 import ShareButtons from "@/components/ShareButtons";
+import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
   title: "Unemployment Benefit Estimator",
@@ -31,6 +32,8 @@ export default function UnemploymentBenefitPageEn() {
           dailyFloorLine: `₩${dailyFloor.toLocaleString()}`,
         })}
       </section>
+
+      <AdUnit />
 
       <Calculator rates={rates} minimumHourlyWage={minimumWage.hourly} />
 

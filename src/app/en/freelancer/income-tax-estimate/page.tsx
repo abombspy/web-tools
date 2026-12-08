@@ -6,6 +6,7 @@ import { asBlocks } from "@/lib/content/types";
 import { getComprehensiveIncomeTax, getExpenseRatesByIndustry } from "@/lib/rates";
 import Calculator from "./Calculator";
 import ShareButtons from "@/components/ShareButtons";
+import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
   title: "Income Tax Estimator (Freelancer, Simplified)",
@@ -26,6 +27,8 @@ export default function IncomeTaxEstimatePageEn() {
           simplifiedRateThreshold: rates.simplifiedRateThreshold.toLocaleString(),
         })}
       </section>
+
+      <AdUnit />
 
       <Calculator rates={rates} industries={industries} />
 

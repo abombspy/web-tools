@@ -24,7 +24,7 @@ export default function CategoryPage({
       </div>
       <p className="mt-2 text-zinc-500">{category.description}</p>
 
-      {!isEnglish && <AdUnit />}
+      <AdUnit />
 
       <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {category.tools?.map((tool) =>

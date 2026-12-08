@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ShareButtons from "@/components/ShareButtons";
+import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
   title: "Recommended Combos",
@@ -90,6 +91,8 @@ export default function RecommendedCombosPageEn() {
           </div>
         ))}
       </div>
+
+      <AdUnit />
 
       <section className="mt-10 text-sm text-zinc-600 dark:text-zinc-400">
         <p>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AdUnit from "@/components/AdUnit";
 import LanguageRedirect from "@/components/LanguageRedirect";
 import { getCategories } from "@/lib/content/catalog";
 import { SITE_DESCRIPTION_EN, SITE_NAME_EN } from "@/lib/site-config";
@@ -22,6 +23,8 @@ export default function HomeEn() {
         </h1>
         <p className="mt-4 text-base text-zinc-500 sm:text-lg">{SITE_DESCRIPTION_EN}</p>
       </section>
+
+      <AdUnit />
 
       <div className="space-y-12 pb-20">
         {categories.map((category) => (
