@@ -37,6 +37,7 @@
     "part-time": {
       "weekly-holiday-pay": { "name": "주휴수당 계산기", "tagline": "쉬어도 받는 돈, 얼마일까?" },
       "part-time-wage": { "name": "알바 월급 계산기", "tagline": "4대보험 떼고 실수령액은?" },
+      "annual-salary-net-pay": { "name": "연봉 실수령액 계산기", "tagline": "연봉 4천이면 한 달에 얼마?" },
       "resignation-date-comparison": { "name": "퇴사 시점 비교 계산기", "tagline": "언제 나가야 더 유리할까?" },
       "annual-leave-pay": { "name": "연차수당 계산기", "tagline": "못 쓴 연차, 돈으로 받으면?" },
       "unemployment-benefit": { "name": "실업급여 모의 계산기", "tagline": "다음 스텝을 준비하는 동안" },

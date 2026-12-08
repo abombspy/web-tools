@@ -83,6 +83,7 @@ export const CATEGORIES: CalculatorCategory[] = [
     tools: [
       { slug: "weekly-holiday-pay", available: true, icon: "🏖️", hasPageEn: true },
       { slug: "part-time-wage", available: true, icon: "💰", hasPageEn: true },
+      { slug: "annual-salary-net-pay", available: true, icon: "🧮", hasPageEn: true },
       { slug: "resignation-date-comparison", available: true, icon: "📦", hasPageEn: true },
       { slug: "annual-leave-pay", available: true, icon: "🌴", hasPageEn: true },
       { slug: "unemployment-benefit", available: true, icon: "🧳", hasPageEn: true },

@@ -58,7 +58,10 @@ export function calculateUnemploymentBenefit(
   );
 
   const rawDailyBenefit = Math.round(averageDailyWage * rates.rate);
-  const dailyBenefit = Math.min(Math.max(rawDailyBenefit, dailyFloor), rates.dailyCap);
+  // 상한을 먼저 적용한 뒤 하한을 적용한다. 고용보험법 제46조 제2항: 산정한 구직급여일액이
+  // 최저구직급여일액보다 낮으면 최저구직급여일액을 쓴다 — 최저임금 인상으로 하한액이 상한액을
+  // 넘어서는 해(예: 2027년 하한 68,480원 > 상한 68,100원)에도 하한액이 지급액이 된다.
+  const dailyBenefit = Math.max(Math.min(rawDailyBenefit, rates.dailyCap), dailyFloor);
 
   const paymentDays = findPaymentDays(rates.paymentDaysTable, input.insuredYears, age >= 50);
   const totalBenefit = dailyBenefit * paymentDays;

@@ -3,7 +3,7 @@ import Link from "next/link";
 import content from "@content/tools/en/part-time/unemployment-benefit.json";
 import { renderBlocks } from "@/lib/content/renderBlocks";
 import { asBlocks } from "@/lib/content/types";
-import { getMinimumWage, getUnemploymentBenefit } from "@/lib/rates";
+import { currentRateYear, getMinimumWage, getUnemploymentBenefit } from "@/lib/rates";
 import Calculator from "./Calculator";
 import ShareButtons from "@/components/ShareButtons";
 
@@ -15,6 +15,9 @@ export const metadata: Metadata = {
 export default function UnemploymentBenefitPageEn() {
   const rates = getUnemploymentBenefit();
   const minimumWage = getMinimumWage();
+  const dailyFloor = Math.round(
+    minimumWage.hourly * rates.dailyFloorFormula.hoursPerDay * rates.dailyFloorFormula.minWageRatio,
+  );
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-16">
@@ -23,10 +26,9 @@ export default function UnemploymentBenefitPageEn() {
 
       <section className="prose prose-zinc mt-6 max-w-none dark:prose-invert">
         {renderBlocks(asBlocks(content), {
-          dailyCapLine: `₩${rates.dailyCap.toLocaleString()}`,
-          dailyFloorLine: `₩${Math.round(
-            minimumWage.hourly * rates.dailyFloorFormula.hoursPerDay * rates.dailyFloorFormula.minWageRatio,
-          ).toLocaleString()}`,
+          rateYear: currentRateYear(),
+          dailyCapLine: `₩${rates.dailyCap.toLocaleString()}${dailyFloor > rates.dailyCap ? " (this year the lower bound exceeds the upper bound, so the lower bound applies regardless of income under Article 46(2) of the Employment Insurance Act)" : ""}`,
+          dailyFloorLine: `₩${dailyFloor.toLocaleString()}`,
         })}
       </section>
 

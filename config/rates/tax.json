@@ -15,14 +15,46 @@
     },
     "comprehensiveIncomeTax": {
       "brackets": [
-        { "upTo": 14000000, "rate": 0.06, "deduction": 0 },
-        { "upTo": 50000000, "rate": 0.15, "deduction": 1260000 },
-        { "upTo": 88000000, "rate": 0.24, "deduction": 5760000 },
-        { "upTo": 150000000, "rate": 0.35, "deduction": 15440000 },
-        { "upTo": 300000000, "rate": 0.38, "deduction": 19940000 },
-        { "upTo": 500000000, "rate": 0.4, "deduction": 25940000 },
-        { "upTo": 1000000000, "rate": 0.42, "deduction": 35940000 },
-        { "upTo": null, "rate": 0.45, "deduction": 65940000 }
+        {
+          "upTo": 14000000,
+          "rate": 0.06,
+          "deduction": 0
+        },
+        {
+          "upTo": 50000000,
+          "rate": 0.15,
+          "deduction": 1260000
+        },
+        {
+          "upTo": 88000000,
+          "rate": 0.24,
+          "deduction": 5760000
+        },
+        {
+          "upTo": 150000000,
+          "rate": 0.35,
+          "deduction": 15440000
+        },
+        {
+          "upTo": 300000000,
+          "rate": 0.38,
+          "deduction": 19940000
+        },
+        {
+          "upTo": 500000000,
+          "rate": 0.4,
+          "deduction": 25940000
+        },
+        {
+          "upTo": 1000000000,
+          "rate": 0.42,
+          "deduction": 35940000
+        },
+        {
+          "upTo": null,
+          "rate": 0.45,
+          "deduction": 65940000
+        }
       ],
       "basicPersonalDeduction": 1500000,
       "simplifiedRateThreshold": 24000000,
@@ -80,6 +112,208 @@
       "source": "https://www.customs.go.kr",
       "verified": true,
       "note": "목록통관 자가사용 면세한도: 일반 150달러, 미국발(한미FTA) 200달러. 단, 미국발이어도 건강기능식품·화장품·주류 등 목록통관 배제 품목은 150달러 기준이 적용됨. 면세한도를 넘으면 초과분이 아니라 전체 금액에 과세(공제 없음)."
+    },
+    "earnedIncomeSimplifiedTable": {
+      "rowSteps": [
+        {
+          "fromThousand": 770,
+          "toThousand": 1500,
+          "stepThousand": 5
+        },
+        {
+          "fromThousand": 1500,
+          "toThousand": 3000,
+          "stepThousand": 10
+        },
+        {
+          "fromThousand": 3000,
+          "toThousand": 10000,
+          "stepThousand": 20
+        }
+      ],
+      "earnedIncomeDeduction": {
+        "tiers": [
+          {
+            "upTo": 5000000,
+            "base": 0,
+            "rate": 0.7
+          },
+          {
+            "upTo": 15000000,
+            "base": 3500000,
+            "rate": 0.4
+          },
+          {
+            "upTo": 45000000,
+            "base": 7500000,
+            "rate": 0.15
+          },
+          {
+            "upTo": 100000000,
+            "base": 12000000,
+            "rate": 0.05
+          },
+          {
+            "upTo": null,
+            "base": 14750000,
+            "rate": 0.02
+          }
+        ],
+        "cap": 20000000
+      },
+      "personalDeductionPerPerson": 1500000,
+      "pensionDeduction": {
+        "rate": 0.045,
+        "monthlyFloor": 390000,
+        "monthlyCeiling": 4490000
+      },
+      "specialDeduction": {
+        "baseByFamily": [
+          3100000,
+          3600000,
+          5000000
+        ],
+        "tiers": [
+          {
+            "upTo": 30000000,
+            "rateByFamily": [
+              0.04,
+              0.04,
+              0.07
+            ],
+            "minusRateOver30M": 0
+          },
+          {
+            "upTo": 45000000,
+            "rateByFamily": [
+              0.04,
+              0.04,
+              0.07
+            ],
+            "minusRateOver30M": 0.05
+          },
+          {
+            "upTo": 70000000,
+            "rateByFamily": [
+              0.015,
+              0.02,
+              0.05
+            ],
+            "minusRateOver30M": 0
+          },
+          {
+            "upTo": 120000000,
+            "rateByFamily": [
+              0.005,
+              0.01,
+              0.03
+            ],
+            "minusRateOver30M": 0
+          }
+        ],
+        "threePlusExtraRateOver40M": 0.04
+      },
+      "earnedIncomeTaxCredit": {
+        "lowRate": 0.55,
+        "threshold": 500000,
+        "highRate": 0.3,
+        "limits": [
+          {
+            "upTo": 33000000,
+            "from": 0,
+            "start": 740000,
+            "slope": 0,
+            "min": 740000
+          },
+          {
+            "upTo": 55000000,
+            "from": 33000000,
+            "start": 740000,
+            "slope": 0.5,
+            "min": 660000
+          },
+          {
+            "upTo": 70000000,
+            "from": 55000000,
+            "start": 660000,
+            "slope": 0.5,
+            "min": 630000
+          },
+          {
+            "upTo": 120000000,
+            "from": 70000000,
+            "start": 630000,
+            "slope": 0.5,
+            "min": 500000
+          }
+        ]
+      },
+      "smallAmountExemption": 1000,
+      "at10000Thousand": [
+        1507400,
+        1431570,
+        1200840,
+        1170840,
+        1140840,
+        1110840,
+        1080840,
+        1050840,
+        1020840,
+        990840,
+        960840
+      ],
+      "over10000Thousand": [
+        {
+          "upToThousand": 14000,
+          "overThousand": 10000,
+          "add": 25000,
+          "rate": 0.35,
+          "factor": 0.98
+        },
+        {
+          "upToThousand": 28000,
+          "overThousand": 14000,
+          "add": 1397000,
+          "rate": 0.38,
+          "factor": 0.98
+        },
+        {
+          "upToThousand": 30000,
+          "overThousand": 28000,
+          "add": 6610600,
+          "rate": 0.4,
+          "factor": 0.98
+        },
+        {
+          "upToThousand": 45000,
+          "overThousand": 30000,
+          "add": 7394600,
+          "rate": 0.4,
+          "factor": 1
+        },
+        {
+          "upToThousand": 87000,
+          "overThousand": 45000,
+          "add": 13394600,
+          "rate": 0.42,
+          "factor": 1
+        },
+        {
+          "upToThousand": null,
+          "overThousand": 87000,
+          "add": 31034600,
+          "rate": 0.45,
+          "factor": 1
+        }
+      ],
+      "childDeduction": {
+        "one": 20830,
+        "two": 45830,
+        "perExtraOverTwo": 33330
+      },
+      "source": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=169798151&bylClsCd=110201 (소득세법 시행령 [별표 2] 근로소득 간이세액표, 2026. 2. 27. 개정)",
+      "verified": true,
+      "note": "별표2는 '근로소득공제·기본공제·특별소득공제 및 특별세액공제 중 일부·연금보험료공제·근로소득세액공제·세율을 반영해 계산한 금액'이라고만 밝히고 세부 산식 중 특별소득공제 일부(위 specialDeduction)·자녀 차감액·1,000만원 초과 산식만 명시한다. 나머지(연금보험료공제 4.5%·기준소득월액 39만~449만원, 근로소득세액공제 50만원 기준 55%/30%와 3,300만·5,500만·7,000만원 구간 한도)는 별표의 월급여 770천~10,000천원 646개 구간 × 공제대상가족 1~11명 = 7,106칸 전체와 대조해 역산한 값이다(2026-12-08). 각 구간의 중간값으로 계산하고 국민연금 보험료를 10원 미만 절사하면 7,099칸이 정확히 일치하고 나머지 7칸(월 1,160~1,410천원 저소득 구간)은 10원 차이. 현행 소득세법 조문 값(근로소득세액공제 130만원 기준 등)과 다른 이유는 간이세액표가 자체 산식으로 작성되기 때문이며, 실제 원천징수는 법령상 이 표의 금액을 따르므로 표 재현을 우선한다. 1,000만원(10,000천원) 지점 11개 값은 별표 원문 그대로 저장(at10000Thousand)."
     }
   }
 }

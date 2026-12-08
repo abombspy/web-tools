@@ -3,7 +3,13 @@
 import { useState } from "react";
 import { calculateBusinessDays, type Holiday } from "@/lib/calculators/business-days";
 
-export default function Calculator({ holidays, coveredYear }: { holidays: Holiday[]; coveredYear: number }) {
+export default function Calculator({
+  holidays,
+  coveredYears,
+}: {
+  holidays: Holiday[];
+  coveredYears: number[];
+}) {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
 
@@ -22,7 +28,8 @@ export default function Calculator({ holidays, coveredYear }: { holidays: Holida
   }
 
   const outOfCoverage =
-    (start && start.getUTCFullYear() !== coveredYear) || (end && end.getUTCFullYear() !== coveredYear);
+    (start && !coveredYears.includes(start.getUTCFullYear())) ||
+    (end && !coveredYears.includes(end.getUTCFullYear()));
 
   const result = blockingErrors.length === 0 ? calculateBusinessDays(startDate, endDate, holidays) : null;
 
@@ -59,7 +66,7 @@ export default function Calculator({ holidays, coveredYear }: { holidays: Holida
 
       {outOfCoverage && (
         <p className="mt-4 text-sm text-amber-600 dark:text-amber-400">
-          This calculator only has holiday data for {coveredYear}. For a range that falls in
+          This calculator only has holiday data for {coveredYears.join(", ")}. For a range that falls in
           another year, holidays for that year aren&rsquo;t counted — only weekends are excluded.
         </p>
       )}

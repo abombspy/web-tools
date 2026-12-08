@@ -63,7 +63,9 @@
         { "dynamic": "incomeTaxThreshold", "bold": true },
         " (single filer, no dependents), withheld income tax is ₩0. Above that, the exact amount follows the National Tax Service’s ",
         { "text": "Simplified Tax Withholding Table", "bold": true },
-        ", a large table that varies by pay level and number of dependents — this calculator doesn’t compute that exact tax and only shows the amount after 4-insurance deductions."
+        ", a large table that varies by pay level and number of dependents — this calculator doesn’t compute that exact tax and only shows the amount after 4-insurance deductions. For take-home pay including income tax from the withholding table, use the ",
+        { "text": "Annual Salary Take-Home Calculator", "href": "/en/part-time/annual-salary-net-pay" },
+        "."
       ]
     },
     {

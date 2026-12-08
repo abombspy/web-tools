@@ -1,0 +1,80 @@
+{
+  "blocks": [
+    { "type": "h2", "text": "What does this calculate?" },
+    {
+      "type": "p",
+      "runs": [
+        "Enter your gross annual salary to see what is taken out of each month’s paycheck in Korea — the ",
+        { "text": "four social insurances (National Pension, Health Insurance, Long-Term Care Insurance, Employment Insurance)", "bold": true },
+        " and ",
+        { "text": "earned income tax plus local income tax", "bold": true },
+        " — and the monthly take-home pay that actually lands in your account. Rates are as of ",
+        { "dynamic": "rateYear" },
+        "."
+      ]
+    },
+    { "type": "h2", "text": "How it is calculated" },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        ["Monthly pay = annual salary ÷ 12 (÷ 13 if your salary includes severance pay)"],
+        ["Taxable monthly pay = monthly pay − non-taxable allowances (e.g. up to ₩200,000/month for meals)"],
+        [
+          "Employee share of social insurance: National Pension ",
+          { "dynamic": "nationalPensionRate" },
+          " (on a monthly income base capped between ",
+          { "dynamic": "pensionBoundsLine" },
+          "), Health Insurance ",
+          { "dynamic": "healthInsuranceRate" },
+          ", Long-Term Care (",
+          { "dynamic": "longTermCareRate" },
+          " of the health premium), Employment Insurance ",
+          { "dynamic": "employmentInsuranceRate" },
+          ". Amounts under ₩10 are dropped."
+        ],
+        [
+          "Earned income tax: the amount for your taxable monthly pay and number of dependents in the ",
+          { "text": "Simplified Withholding Tax Table (Annex 2 of the Enforcement Decree of the Income Tax Act)", "bold": true },
+          ". Children aged 8–20 reduce it further: ₩20,830 for one, ₩45,830 for two, plus ₩33,330 for each child beyond two."
+        ],
+        ["Local income tax: 10% of the earned income tax"]
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "blue",
+      "runs": [
+        "The official table lists a tax amount for each monthly pay band (₩770k–₩10M, 646 bands) and each number of dependents (1–11). Instead of copying the table, this calculator reproduces the formula behind it. Checked against all 7,106 cells of the official table, ",
+        { "text": "7,099 match exactly and the other 7 are within ₩10", "bold": true },
+        ". Pay above ₩10M per month uses the band formulas printed in the Annex."
+      ]
+    },
+    { "type": "h2", "text": "Before you enter your numbers" },
+    {
+      "type": "list",
+      "items": [
+        [
+          { "text": "Number of dependents", "bold": true },
+          " counts everyone eligible for the basic deduction, including you. You and your spouse each count as one (living alone = 1; a non-earning spouse and two children = 4)."
+        ],
+        [
+          { "text": "Withholding ratio", "bold": true },
+          ": employees may ask their employer to withhold 80%, 100% or 120% of the table amount. 80% means less tax each month but a bigger chance of owing more at year-end settlement; 120% is the opposite. Your total tax for the year does not change."
+        ],
+        [
+          "The income tax here is the ",
+          { "text": "monthly withholding", "bold": true },
+          ". Your actual annual tax is settled the following year at year-end tax settlement, which applies personal deductions such as medical and card spending, and you get a refund or pay the difference."
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "amber",
+      "runs": [
+        "This is a reference-only mock calculation. This English page is a translation of the original Korean tool; your actual monthly pay depends on how bonuses are paid, your company’s pay rules, health insurance premium adjustments, and the official tax figures."
+      ]
+    }
+  ]
+}

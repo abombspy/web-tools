@@ -3,7 +3,13 @@
 import { useState } from "react";
 import { calculateBusinessDays, type Holiday } from "@/lib/calculators/business-days";
 
-export default function Calculator({ holidays, coveredYear }: { holidays: Holiday[]; coveredYear: number }) {
+export default function Calculator({
+  holidays,
+  coveredYears,
+}: {
+  holidays: Holiday[];
+  coveredYears: number[];
+}) {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
 
@@ -22,7 +28,8 @@ export default function Calculator({ holidays, coveredYear }: { holidays: Holida
   }
 
   const outOfCoverage =
-    (start && start.getUTCFullYear() !== coveredYear) || (end && end.getUTCFullYear() !== coveredYear);
+    (start && !coveredYears.includes(start.getUTCFullYear())) ||
+    (end && !coveredYears.includes(end.getUTCFullYear()));
 
   const result = blockingErrors.length === 0 ? calculateBusinessDays(startDate, endDate, holidays) : null;
 
@@ -59,7 +66,7 @@ export default function Calculator({ holidays, coveredYear }: { holidays: Holida
 
       {outOfCoverage && (
         <p className="mt-4 text-sm text-amber-600 dark:text-amber-400">
-          이 계산기는 {coveredYear}년 공휴일 데이터만 가지고 있습니다. 범위가 다른 해로
+          이 계산기는 {coveredYears.join("·")}년 공휴일 데이터만 가지고 있습니다. 범위가 다른 해로
           넘어가면 그 해의 공휴일은 반영되지 않고 주말만 제외됩니다.
         </p>
       )}

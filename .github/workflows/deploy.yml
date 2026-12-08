@@ -3,6 +3,11 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # 요율 기본 연도는 빌드 시점 KST 연도로 정해지므로(src/lib/rates.ts의 currentRateYear),
+  # 매년 1월 1일 00:05 KST(= 12월 31일 15:05 UTC)에 재빌드해 새해 요율·공휴일을 반영한다.
+  # GitHub 예약 실행은 수십 분 지연될 수 있다.
+  schedule:
+    - cron: "5 15 31 12 *"
   workflow_dispatch:
 
 permissions:

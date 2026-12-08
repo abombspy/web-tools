@@ -23,7 +23,7 @@
     {
       "type": "list",
       "items": [
-        ["2026년 1일 상한액: ", { "dynamic": "dailyCapLine", "bold": true }],
+        [{ "dynamic": "rateYear" }, "년 1일 상한액: ", { "dynamic": "dailyCapLine", "bold": true }],
         ["1일 하한액: 이직 당시 최저시급 × 8시간 × 80% = ", { "dynamic": "dailyFloorLine", "bold": true }],
         [
           "소정급여일수는 ",

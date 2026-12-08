@@ -3,7 +3,7 @@ import Link from "next/link";
 import content from "@content/tools/ko/date-time/business-days.json";
 import { renderBlocks } from "@/lib/content/renderBlocks";
 import { asBlocks } from "@/lib/content/types";
-import { getHolidays } from "@/lib/rates";
+import { getAllHolidays } from "@/lib/rates";
 import Calculator from "./Calculator";
 import ShareButtons from "@/components/ShareButtons";
 import AdUnit from "@/components/AdUnit";
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default function BusinessDaysPage() {
-  const holidayData = getHolidays();
+  const holidayData = getAllHolidays();
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-16">
@@ -22,12 +22,12 @@ export default function BusinessDaysPage() {
       <ShareButtons />
 
       <section className="prose prose-zinc mt-6 max-w-none dark:prose-invert">
-        {renderBlocks(asBlocks(content), { holidayYear: holidayData.year })}
+        {renderBlocks(asBlocks(content), { holidayYear: holidayData.years.join("·") })}
       </section>
 
       <AdUnit />
 
-      <Calculator holidays={holidayData.holidays} coveredYear={holidayData.year} />
+      <Calculator holidays={holidayData.holidays} coveredYears={holidayData.years} />
 
       <section className="mt-10 text-sm text-zinc-600 dark:text-zinc-400">
         <p>

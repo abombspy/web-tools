@@ -3,7 +3,7 @@
     { "type": "h2", "text": "What does this calculate?" },
     {
       "type": "p",
-      "runs": ["Calculates your monthly parental leave pay during a period of parental leave. The 2026 tiered rates and caps are as follows."]
+      "runs": ["Calculates your monthly parental leave pay during a period of parental leave. The ", { "dynamic": "rateYear" }, " tiered rates and caps are as follows."]
     },
     { "type": "dynamic", "id": "tierList" },
     {

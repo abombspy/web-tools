@@ -15,7 +15,7 @@
       "runs": [
         "Holiday data covers ",
         { "dynamic": "holidayYear" },
-        ". Lunar New Year, Chuseok, and substitute holidays shift every year, so double-check against the official Ministry of the Interior and Safety announcement before relying on this. Labor Day (May 1) isn’t an official public holiday in Korea, so it isn’t counted here. Constitution Day (July 17) was excluded from public holidays starting in 2008, but has been re-designated as an official public holiday since 2026, so it is included here."
+        ". Lunar New Year, Chuseok, and substitute holidays shift every year, so double-check against the official Ministry of the Interior and Safety announcement before relying on this. Labor Day (May 1) and Constitution Day (July 17) became official public holidays (including substitute holidays) under a 2026 amendment to the Regulations on Public Holidays, so both are counted here."
       ]
     }
   ]

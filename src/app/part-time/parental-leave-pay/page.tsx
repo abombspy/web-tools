@@ -3,7 +3,7 @@ import Link from "next/link";
 import content from "@content/tools/ko/part-time/parental-leave-pay.json";
 import { renderBlocks } from "@/lib/content/renderBlocks";
 import { asBlocks } from "@/lib/content/types";
-import { getParentalLeavePay } from "@/lib/rates";
+import { currentRateYear, getParentalLeavePay } from "@/lib/rates";
 import Calculator from "./Calculator";
 import ShareButtons from "@/components/ShareButtons";
 import AdUnit from "@/components/AdUnit";
@@ -37,7 +37,7 @@ export default function ParentalLeavePayPage() {
       <ShareButtons />
 
       <section className="prose prose-zinc mt-6 max-w-none dark:prose-invert">
-        {renderBlocks(asBlocks(content), { tierList })}
+        {renderBlocks(asBlocks(content), { tierList, rateYear: currentRateYear() })}
       </section>
 
       <AdUnit />

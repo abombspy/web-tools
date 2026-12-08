@@ -37,6 +37,7 @@
     "part-time": {
       "weekly-holiday-pay": { "name": "Weekly Holiday Pay Calculator", "tagline": "Paid rest day — how much do you get?" },
       "part-time-wage": { "name": "Part-Time Wage Calculator", "tagline": "What's left after the 4 insurances?" },
+      "annual-salary-net-pay": { "name": "Annual Salary Take-Home Calculator", "tagline": "Your monthly pay after taxes and insurance" },
       "resignation-date-comparison": { "name": "Resignation Date Comparator", "tagline": "Which date works out better?" },
       "annual-leave-pay": { "name": "Annual Leave Payout Calculator", "tagline": "Cash out your unused leave days" },
       "unemployment-benefit": { "name": "Unemployment Benefit Estimator", "tagline": "While you plan your next step" },

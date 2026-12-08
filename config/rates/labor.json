@@ -17,9 +17,11 @@
       "monthlyHoursExemptionThreshold": 60,
       "nationalPension": {
         "employeeRate": 0.0475,
-        "source": "https://cutlinecheck.com/four-insurance-premium/",
+        "source": "https://cutlinecheck.com/four-insurance-premium/ / https://www.donbase.com/posts/national-pension-2026",
         "verified": true,
-        "note": "2026년 국민연금 전체 요율 9.5%, 근로자·사업주 각 4.75%씩 부담."
+        "note": "2026년 국민연금 전체 요율 9.5%, 근로자·사업주 각 4.75%씩 부담. 기준소득월액 하한 41만원·상한 659만원은 2026-07-01~2027-06-30 적용분(2025-07~2026-06은 40만·637만원) — 매년 7월 갱신되므로 2026년 상반기 급여에는 직전 값이 적용됐다.",
+        "monthlyIncomeFloor": 410000,
+        "monthlyIncomeCeiling": 6590000
       },
       "healthInsurance": {
         "employeeRate": 0.03595,
@@ -46,13 +48,36 @@
     "unemploymentBenefit": {
       "rate": 0.6,
       "dailyCap": 68100,
-      "dailyFloorFormula": { "minWageRatio": 0.8, "hoursPerDay": 8 },
+      "dailyFloorFormula": {
+        "minWageRatio": 0.8,
+        "hoursPerDay": 8
+      },
       "paymentDaysTable": [
-        { "insuredYearsLessThan": 1, "under50Days": 120, "over50Days": 120 },
-        { "insuredYearsLessThan": 3, "under50Days": 150, "over50Days": 180 },
-        { "insuredYearsLessThan": 5, "under50Days": 180, "over50Days": 210 },
-        { "insuredYearsLessThan": 10, "under50Days": 210, "over50Days": 240 },
-        { "insuredYearsLessThan": null, "under50Days": 240, "over50Days": 270 }
+        {
+          "insuredYearsLessThan": 1,
+          "under50Days": 120,
+          "over50Days": 120
+        },
+        {
+          "insuredYearsLessThan": 3,
+          "under50Days": 150,
+          "over50Days": 180
+        },
+        {
+          "insuredYearsLessThan": 5,
+          "under50Days": 180,
+          "over50Days": 210
+        },
+        {
+          "insuredYearsLessThan": 10,
+          "under50Days": 210,
+          "over50Days": 240
+        },
+        {
+          "insuredYearsLessThan": null,
+          "under50Days": 240,
+          "over50Days": 270
+        }
       ],
       "source": "https://www.law.go.kr (고용보험법 별표1, 2019.8.27 개정) / https://shiftee.io/ko/blog/article/2026-unemployment-benefits-changes-and-employment-insurance-allowance-upper-limit",
       "verified": true,
@@ -60,14 +85,134 @@
     },
     "parentalLeavePay": {
       "tiers": [
-        { "maxMonth": 3, "rate": 1.0, "cap": 2500000 },
-        { "maxMonth": 6, "rate": 1.0, "cap": 2000000 },
-        { "maxMonth": 12, "rate": 0.8, "cap": 1600000 }
+        {
+          "maxMonth": 3,
+          "rate": 1.0,
+          "cap": 2500000
+        },
+        {
+          "maxMonth": 6,
+          "rate": 1.0,
+          "cap": 2000000
+        },
+        {
+          "maxMonth": 12,
+          "rate": 0.8,
+          "cap": 1600000
+        }
       ],
       "floor": 700000,
       "source": "https://www.nodong.kr/equl/403834",
       "verified": true,
       "note": "2025년 1월부터 사후지급금(25%) 제도가 폐지되어 매월 전액 지급. 1~3개월 통상임금 100%(상한 250만원), 4~6개월 100%(상한 200만원), 7~12개월 80%(상한 160만원), 하한액 70만원. 부모 모두 육아휴직을 쓰는 '6+6 부모육아휴직제' 특례는 별도 제도라 이 계산기에서 다루지 않는다."
+    }
+  },
+  "2027": {
+    "minimumWage": {
+      "hourly": 10700,
+      "source": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20260800150",
+      "verified": true,
+      "note": "고용노동부고시 제2026-60호(2026-08-05). 2027년 적용 최저임금 시간급 10,700원(전년 대비 380원/3.7% 인상), 업종 구분 없이 단일 적용."
+    },
+    "overtimePremium": {
+      "extendedNightHolidayRate": 0.5,
+      "holidayExcess8hRate": 1.0,
+      "source": "https://www.law.go.kr (근로기준법 제56조)",
+      "verified": true,
+      "note": "연장·야간·휴일(8시간 이내) 근로는 통상임금의 50%, 휴일근로 중 8시간 초과분은 100% 가산. 상시근로자 5인 미만 사업장은 미적용(근로기준법 시행령 별표1)."
+    },
+    "socialInsurance": {
+      "monthlyHoursExemptionThreshold": 60,
+      "nationalPension": {
+        "employeeRate": 0.05,
+        "source": "https://policyplus.kr/2027-%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88-%EB%B3%B4%ED%97%98%EB%A3%8C%EC%9C%A8/ / https://www.donbase.com/posts/national-pension-2026",
+        "verified": true,
+        "note": "2025년 연금개혁(국민연금법 개정)에 따라 2026년 9.5%에서 매년 0.5%p씩 인상 → 2027년 10.0%, 근로자·사업주 각 5.0%. 2033년 13%까지 인상 예정. 기준소득월액 하한 41만원·상한 659만원은 2026-07-01~2027-06-30 적용분(2025-07~2026-06은 40만·637만원) — 매년 7월 갱신되므로 2027-07부터는 새 고시값으로 바꿔야 한다.",
+        "monthlyIncomeFloor": 410000,
+        "monthlyIncomeCeiling": 6590000
+      },
+      "healthInsurance": {
+        "employeeRate": 0.03595,
+        "longTermCareRateOfHealthPremium": 0.139,
+        "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=33858 / https://www.youcandonews.com/news/articleView.html?idxno=21223",
+        "verified": true,
+        "note": "2027년 건강보험료율 7.19% 동결(2026-09-08 건강보험정책심의위원회), 근로자 부담 3.595%. 장기요양보험료율은 소득 대비 0.9994%(2026년 0.9448%에서 인상, 2026-10-30 장기요양위원회 의결) — 건강보험료 대비 비율로 환산하면 0.9994 ÷ 7.19 = 13.90%."
+      },
+      "employmentInsurance": {
+        "employeeRate": 0.009,
+        "source": "https://asiatop.co.kr/insurance-labor/employment-insurance-rate-2027-increase-plan/",
+        "verified": false,
+        "note": "⚠️ 2026-12-08 기준 미확정. 고용노동부가 실업급여 계정 요율을 1.8%→2.0%(근로자 0.9%→1.0%)로 올리는 개편안을 2026-09 고용보험위원회에 보고했으나 시행령 공포는 확인되지 않아 현행 0.9%를 유지. 공포되면 0.01로 바꾸고 verified:true로 갱신할 것."
+      },
+      "note": "1개월 소정근로시간 60시간 미만인 단시간근로자는 국민연금·건강보험·고용보험 적용 제외가 원칙(산재보험은 예외 없이 전원 적용, 전액 사업주 부담이라 실수령액에 영향 없음). 단, 월 8일 이상 근무·월급 220만원 이상·3개월 이상 계속근로 등 추가 예외 조건이 있어 이 계산기는 60시간 기준만 반영한다."
+    },
+    "incomeTaxWithholding": {
+      "singleHouseholdZeroTaxMonthlyThreshold": 1060000,
+      "localIncomeTaxRateOfIncomeTax": 0.1,
+      "source": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=6583&cntntsId=7862",
+      "verified": false,
+      "note": "공제대상가족수 1명(본인만) 기준, 월급여액이 이 값 미만이면 근로소득세 원천징수액이 0원. 그 이상 구간은 국세청 근로소득 간이세액표(조견표)를 그대로 반영해야 정확하며, 이 계산기는 해당 구간의 정확한 세액을 계산하지 않고 안내만 한다. ⚠️ 2027년 간이세액표 개정 여부는 2026-12-08 기준 미확인이라 2026년 임계값을 그대로 쓴다."
+    },
+    "unemploymentBenefit": {
+      "rate": 0.6,
+      "dailyCap": 68100,
+      "dailyFloorFormula": {
+        "minWageRatio": 0.8,
+        "hoursPerDay": 8
+      },
+      "paymentDaysTable": [
+        {
+          "insuredYearsLessThan": 1,
+          "under50Days": 120,
+          "over50Days": 120
+        },
+        {
+          "insuredYearsLessThan": 3,
+          "under50Days": 150,
+          "over50Days": 180
+        },
+        {
+          "insuredYearsLessThan": 5,
+          "under50Days": 180,
+          "over50Days": 210
+        },
+        {
+          "insuredYearsLessThan": 10,
+          "under50Days": 210,
+          "over50Days": 240
+        },
+        {
+          "insuredYearsLessThan": null,
+          "under50Days": 240,
+          "over50Days": 270
+        }
+      ],
+      "source": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=18736 / https://www.make2t.kr/2026/12/2027-unemployment-benefit-calculation.html",
+      "verified": false,
+      "note": "⚠️ 2026-12-08 기준 2027년 상한액 미확정. 현행 시행령상 상한액 68,100원을 유지하지만, 2027년 최저임금(10,700원)으로 계산한 하한액 68,480원(10,700×8×80%)이 이보다 커서 상한·하한이 역전된다 — 이 경우 고용보험법 제46조 제2항에 따라 하한액이 적용되므로 계산 로직은 하한을 우선한다. 고용노동부가 상한액을 하한액에 연동하는 시행령 개정안을 2026-09-22~11-02 입법예고했으나 공포는 확인되지 않음. 주6일 기준 지급 개편안도 법령 개정 전이라 반영하지 않음."
+    },
+    "parentalLeavePay": {
+      "tiers": [
+        {
+          "maxMonth": 3,
+          "rate": 1.0,
+          "cap": 2500000
+        },
+        {
+          "maxMonth": 6,
+          "rate": 1.0,
+          "cap": 2000000
+        },
+        {
+          "maxMonth": 12,
+          "rate": 0.8,
+          "cap": 1600000
+        }
+      ],
+      "floor": 700000,
+      "source": "https://www.nodong.kr/equl/403834",
+      "verified": true,
+      "note": "2027년 상한액·지급률 변경 공식 발표 없음(2026-12-08 기준 확인) — 2026년 고용보험법 시행령 제95조 금액을 그대로 적용. 2025년 1월부터 사후지급금(25%) 제도가 폐지되어 매월 전액 지급. 1~3개월 통상임금 100%(상한 250만원), 4~6개월 100%(상한 200만원), 7~12개월 80%(상한 160만원), 하한액 70만원. 부모 모두 육아휴직을 쓰는 '6+6 부모육아휴직제' 특례는 별도 제도라 이 계산기에서 다루지 않는다."
     }
   }
 }

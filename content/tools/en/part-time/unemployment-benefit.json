@@ -24,7 +24,7 @@
     {
       "type": "list",
       "items": [
-        ["2026 daily upper bound: ", { "dynamic": "dailyCapLine", "bold": true }],
+        [{ "dynamic": "rateYear" }, " daily upper bound: ", { "dynamic": "dailyCapLine", "bold": true }],
         ["Daily lower bound: minimum wage at separation × 8 hours × 80% = ", { "dynamic": "dailyFloorLine", "bold": true }],
         [
           "The number of payment days is set between 120 and 270 days based on your ",

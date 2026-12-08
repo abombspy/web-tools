@@ -46,6 +46,17 @@ describe("calculateUnemploymentBenefit", () => {
     expect(result.dailyBenefit).toBe(68100);
   });
 
+  it("하한액이 상한액보다 크면(2027년 최저임금 10,700원) 고소득자도 하한액을 받는다", () => {
+    // 10700*8*0.8 = 68,480 > 상한 68,100 — 고용보험법 제46조 제2항상 하한 우선
+    const result = calculateUnemploymentBenefit(
+      { birthDate: "1990-01-01", separationDate, insuredYears: 2, monthlyWage: 7000000 },
+      rates,
+      10700,
+    );
+    expect(result.dailyFloor).toBe(68480);
+    expect(result.dailyBenefit).toBe(68480);
+  });
+
   it("중간 소득자는 평균임금의 60%가 그대로 적용된다(상하한 미적용)", () => {
     // 월급 3,367,000원 -> 평균임금 111,000원 -> 60% = 66,600원 (66,048~68,100 사이)
     const result = calculateUnemploymentBenefit(
