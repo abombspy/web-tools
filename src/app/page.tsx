@@ -44,7 +44,7 @@ export default function Home() {
                 .map((tool) => (
                   <li key={tool.slug}>
                     <Link
-                      href={`/${category.slug}/${tool.slug}`}
+                      href={tool.path}
                       className={`flex items-center gap-3 rounded-2xl p-4 transition-transform duration-200 hover:-translate-y-0.5 hover:scale-[1.02] ${category.theme.cardBg}`}
                     >
                       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-2xl">

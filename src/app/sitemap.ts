@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const categoryPaths = CATEGORIES_WITH_PAGES.map((c) => `/${c.slug}`);
 
   const toolPaths = CATEGORIES_WITH_PAGES.flatMap((c) =>
-    (c.tools ?? []).filter((t) => t.available).map((t) => `/${c.slug}/${t.slug}`),
+    (c.tools ?? []).filter((t) => t.available && !t.homeCategory).map((t) => `/${c.slug}/${t.slug}`),
   );
 
   // 영문판(/en): hasPageEn인 카테고리·도구만(text-cleanup은 영문판 없음).
@@ -20,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const enCategoryPaths = CATEGORIES_WITH_PAGES_EN.map((c) => `/en/${c.slug}`);
 
   const enToolPaths = CATEGORIES_WITH_PAGES_EN.flatMap((c) =>
-    (c.tools ?? []).filter((t) => t.available && t.hasPageEn).map((t) => `/en/${c.slug}/${t.slug}`),
+    (c.tools ?? []).filter((t) => t.available && t.hasPageEn && !t.homeCategory).map((t) => `/en/${c.slug}/${t.slug}`),
   );
 
   const allPaths = [

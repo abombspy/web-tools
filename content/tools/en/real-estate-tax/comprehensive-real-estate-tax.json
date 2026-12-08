@@ -1,0 +1,20 @@
+{
+  "blocks": [
+    { "type": "p", "runs": ["The comprehensive real estate tax is a ", { "text": "holding tax billed every December", "bold": true }, " when the official prices of homes you own on June 1 exceed the deduction. It is separate from property tax and billed by the National Tax Service. This calculator follows the ", { "dynamic": "taxYear" }, " rules for homes."] },
+    { "type": "h2", "text": "Tax base" },
+    { "type": "p", "runs": [{ "text": "(total official price − basic deduction) × 60% fair-market ratio", "bold": true }, ". The deduction is ₩1.2 billion for a one-home household and ₩900 million otherwise."] },
+    { "type": "h2", "text": "Rates" },
+    { "type": "list", "items": [
+      ["Up to 2 homes: 0.5% up to ₩300M, 0.7% to ₩600M, 1.0% to ₩1.2B, 1.3% to ₩2.5B, 1.5% to ₩5B, 2.0% to ₩9.4B, 2.7% above"],
+      ["3+ homes: same up to ₩1.2B, then 2.0%, 3.0%, 4.0% and 5.0%"]
+    ] },
+    { "type": "h2", "text": "Credits and surtax" },
+    { "type": "list", "items": [
+      ["Property tax already paid on the same portion is credited"],
+      ["One-home households: senior credit (20% at 60, 30% at 65, 40% at 70) + long-term holding credit (20% at 5 years, 40% at 10, 50% at 15), up to 80% combined"],
+      ["Rural special tax: 20% of the tax"]
+    ] },
+    { "type": "callout", "tone": "amber", "runs": [{ "text": "Rules may change from the 2027 tax year.", "bold": true }, " Amendments passed on December 2, 2026 (a higher deduction for owner-occupied single homes, etc.) have not been promulgated yet and are not reflected."] },
+    { "type": "note", "runs": ["For multiple homes, property tax is estimated as if all homes were one, so the credit can differ. The 150% annual increase cap, excluded rental homes and joint-ownership options are not covered. Check the ", { "text": "Hometax calculator", "href": "https://www.hometax.go.kr", "external": true }, " for the exact amount."] }
+  ]
+}

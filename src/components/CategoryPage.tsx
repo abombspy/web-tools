@@ -10,7 +10,6 @@ export default function CategoryPage({
   locale?: "ko" | "en";
 }) {
   const isEnglish = locale === "en";
-  const basePath = isEnglish ? `/en/${category.slug}` : `/${category.slug}`;
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-16">
@@ -31,7 +30,7 @@ export default function CategoryPage({
           tool.available ? (
             <li key={tool.slug}>
               <Link
-                href={`${basePath}/${tool.slug}`}
+                href={isEnglish ? `/en${tool.path}` : tool.path}
                 className={`flex items-center gap-3 rounded-2xl p-4 transition-transform duration-200 hover:-translate-y-0.5 hover:scale-[1.02] ${category.theme.cardBg}`}
               >
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-2xl">

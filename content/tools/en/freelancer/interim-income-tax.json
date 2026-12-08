@@ -1,0 +1,21 @@
+{
+  "blocks": [
+    { "type": "p", "runs": ["Self-employed people and freelancers who file Korean global income tax prepay ", { "text": "half of this year's tax every November", "bold": true }, ". The tax office bills it based on last year's tax (Income Tax Act Article 65)."] },
+    { "type": "h2", "text": "How it is calculated" },
+    { "type": "list", "items": [
+      [{ "text": "Interim tax = last year's determined tax × 1/2", "bold": true }],
+      ["If the result is ", { "text": "under ₩500,000, it is not billed", "bold": true }, " (Article 86)."],
+      ["It is due November 30. Above ₩10 million you can defer part of it to January 31: the excess over ₩10 million if the tax is ₩20 million or less, or up to 50% above that (Article 77)."]
+    ] },
+    { "type": "h2", "text": "If your income dropped this year" },
+    { "type": "p", "runs": ["If tax on your January–June results is under 30% of the billed amount, you can file an ", { "text": "interim estimate return", "bold": true }, " on Hometax between November 1 and 30 and pay based on actual results instead."] },
+    { "type": "h2", "text": "Who is not billed" },
+    { "type": "list", "items": [
+      ["People who started a business this year"],
+      ["People with only interest, dividend, wage, pension or other income"],
+      ["Workers whose business income is settled at year-end (e.g. insurance agents) and some exempt sectors"]
+    ] },
+    { "type": "callout", "tone": "blue", "runs": ["The interim payment is ", { "text": "credited against your May return", "bold": true }, ", so it is not paid twice. Local income tax has no interim payment."] },
+    { "type": "note", "runs": ["Check the actual bill on ", { "text": "Hometax", "href": "https://www.hometax.go.kr", "external": true }, ". This calculator is for reference only."] }
+  ]
+}

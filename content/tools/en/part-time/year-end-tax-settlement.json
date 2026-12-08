@@ -1,0 +1,25 @@
+{
+  "blocks": [
+    { "type": "p", "runs": ["Compare the income tax withheld from your monthly pay with your actual tax for the year to see ", { "text": "whether you will get a refund or owe more", "bold": true }, ". Based on the ", { "dynamic": "taxYear" }, " year-end tax settlement rules."] },
+    { "type": "h2", "text": "Steps" },
+    { "type": "list", "ordered": true, "items": [
+      ["Total salary − earned income deduction = earned income"],
+      ["− personal deductions (₩1.5M each, +₩1M for 70+, +₩2M for disabled) − national pension − health/employment insurance − card deduction = tax base"],
+      ["Tax base × progressive rates (6–45%) = computed tax"],
+      ["− earned income, child, pension account, insurance, medical, education, donation and rent credits = final tax"],
+      ["Final tax − tax withheld = refund or additional payment (incl. 10% local income tax)"]
+    ] },
+    { "type": "h2", "text": "Card spending deduction" },
+    { "type": "p", "runs": ["Spending above 25% of salary is deductible: 15% for credit cards, 30% for debit cards and cash receipts, 40% at traditional markets and on public transit. The first 25% is assumed to be credit-card spending. The basic limit is ₩3M for salaries up to ₩70M (₩2.5M above), raised for each child, with an extra limit for markets and transit."] },
+    { "type": "h2", "text": "Main tax credits" },
+    { "type": "list", "items": [
+      ["Children aged 8+: ₩250,000 for 1, ₩550,000 for 2, +₩400,000 for each additional child"],
+      ["Pension savings/IRP: up to ₩9M, 15% for salaries up to ₩55M, otherwise 12%"],
+      ["Monthly rent: homeless household heads earning up to ₩80M, up to ₩10M at 17% (≤ ₩55M) or 15%"],
+      ["Insurance 12% (up to ₩1M), medical 15% (above 3% of salary), education 15%, donations 15% (30% above ₩10M)"]
+    ] },
+    { "type": "callout", "tone": "blue", "runs": ["If you claim no special income deduction (health/employment insurance), special credits or rent credit, you get a ", { "text": "₩130,000 standard credit", "bold": true }, " instead. The calculator computes both and shows the cheaper one."] },
+    { "type": "callout", "tone": "amber", "runs": ["Housing loan and housing subscription deductions, unlimited medical credits for yourself or seniors, and the SME youth employment reduction are not covered. If you leave withheld tax blank, it is estimated from the withholding table, so ", { "text": "enter the actual amount from your payslips", "bold": true }, " for a better estimate."] },
+    { "type": "note", "runs": ["From mid-January you can download your actual spending from the ", { "text": "Hometax simplified service", "href": "https://www.hometax.go.kr", "external": true }, ". This calculator is for reference only."] }
+  ]
+}

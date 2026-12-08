@@ -1,0 +1,20 @@
+{
+  "blocks": [
+    { "type": "p", "runs": ["Freelancers, self-employed people and retirees without an employer pay National Health Insurance as ", { "text": "regional subscribers", "bold": true }, ". Unlike employees, both ", { "text": "income and property", "bold": true }, " count. The car-based premium was abolished in February 2024."] },
+    { "type": "h2", "text": "Income premium" },
+    { "type": "list", "items": [
+      ["Monthly income = (business, interest, dividend and other income + 50% of wage and pension income) ÷ 12"],
+      [{ "text": "Income premium = monthly income × ", "bold": true }, { "dynamic": "premiumRate", "bold": true }],
+      ["Households with annual income of ₩3.36 million or less pay the ", { "text": "minimum premium", "bold": true }, " (", { "dynamic": "minimumPremium" }, ") instead."]
+    ] },
+    { "type": "h2", "text": "Property premium" },
+    { "type": "list", "items": [
+      ["Property = property-tax base of land, buildings and homes + rented-home value ((deposit + monthly rent × 40) × 30%)"],
+      [{ "text": "₩100 million is deducted", "bold": true }, ", and the rest is scored on a 60-grade table (22–2,341 points) in Annex 4 of the Enforcement Decree."],
+      ["Property premium = points × value per point (", { "dynamic": "pointValue" }, ")"]
+    ] },
+    { "type": "p", "runs": ["Long-term care insurance adds ", { "dynamic": "ltcRate" }, " of the health premium. Amounts are truncated to ₩10."] },
+    { "type": "callout", "tone": "amber", "runs": ["Premiums use ", { "text": "last year's income", "bold": true }, " and are updated each November. Reductions for senior or disabled households, the premium cap and dependent status are not covered."] },
+    { "type": "note", "runs": ["For your exact premium, use the ", { "text": "NHIS premium simulator", "href": "https://www.nhis.or.kr", "external": true }, "."] }
+  ]
+}

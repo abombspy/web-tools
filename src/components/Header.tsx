@@ -89,7 +89,7 @@ export default function Header() {
                   .map((tool) => (
                     <Link
                       key={tool.slug}
-                      href={isEnglish ? `/en/${c.slug}/${tool.slug}` : `/${c.slug}/${tool.slug}`}
+                      href={isEnglish ? `/en${tool.path}` : tool.path}
                       className="block rounded-xl px-3 py-2 text-zinc-700 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-white/10"
                     >
                       {tool.icon} {tool.name}
@@ -131,7 +131,7 @@ export default function Header() {
                   .map((tool) => (
                     <Link
                       key={tool.slug}
-                      href={isEnglish ? `/en/${c.slug}/${tool.slug}` : `/${c.slug}/${tool.slug}`}
+                      href={isEnglish ? `/en${tool.path}` : tool.path}
                       className="block px-6 py-2 text-zinc-700 dark:text-zinc-300"
                     >
                       {tool.icon} {tool.name}

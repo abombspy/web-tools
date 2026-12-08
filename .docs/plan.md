@@ -622,3 +622,14 @@ Phase 1~4 전체 구현 완료(§5.1) 및 GitHub Pages 실배포 이후, 실제 
   고지.
 
 향후 추가할 만한 기능 아이디어는 이 문서가 아니라 `.docs/to-do.md`에 별도로 정리한다.
+
+### 9.6 생활 계산기 10종 추가 + "부동산·세금" 카테고리 신설 (2026-12-08)
+- to-do.md §5.1.1의 2순위(자동차세·도시가스요금·연말정산 미리보기·중간예납·수능 D-day)와
+  4순위(증여세·양도세·종부세·DSR·지역가입자 건보료)를 한/영으로 구현. 카테고리는 9개가 됨.
+- 기존 도구 URL을 지키기 위해 `CalculatorTool.homeCategory`(교차 노출)와 `LocalizedTool.path`를
+  추가 — 목록·헤더 링크는 `tool.path`를 쓰고, sitemap은 교차 노출 항목을 빼서 중복 URL을 막는다.
+- 요율은 기존 방식대로 `config/rates/{tax,living,labor}.json`에 출처·`verified`·note와 함께 저장.
+  "몇 년 귀속" 표시는 `getTaxDataYear()`(실제 쓰인 데이터 연도)를 써서, 새해 데이터가 없을 때
+  잘못된 연도가 표시되지 않게 함. 공포 전 개정 사항은 값으로 넣지 않고 화면 안내로만 고지.
+- 검증: tsc·eslint·vitest(359개)·`next build`(RATE_YEAR=2027 포함) 통과, 헤드리스 크롬으로
+  헤더(1280px 한 줄)·계산 결과 화면 확인. 계산기별 근거는 verification-checklist.md 참고.

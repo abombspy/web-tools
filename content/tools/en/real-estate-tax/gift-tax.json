@@ -1,0 +1,30 @@
+{
+  "blocks": [
+    { "type": "p", "runs": ["In Korea, the ", { "text": "recipient", "bold": true }, " of a gift pays gift tax. Gifts within the family are taxed once they exceed the deduction, and must be reported within 3 months after the end of the month of the gift."] },
+    { "type": "h2", "text": "Gift deductions (10-year limits)" },
+    { "type": "list", "items": [
+      ["Spouse: ₩600 million"],
+      ["Parent/grandparent → adult child: ₩50 million (minor: ₩20 million)"],
+      ["Child → parent: ₩50 million"],
+      ["Other relatives: ₩10 million"],
+      ["Marriage/childbirth: an ", { "text": "extra ₩100 million", "bold": true }, " from parents or grandparents (within 2 years of marriage registration or a birth/adoption)"]
+    ] },
+    { "type": "p", "runs": ["Deductions are ", { "text": "aggregated over 10 years per recipient", "bold": true }, ". Gifts from your father and mother count as one group, so only ₩50 million is deducted in total."] },
+    { "type": "h2", "text": "Tax rates" },
+    { "type": "list", "items": [
+      ["Tax base up to ₩100 million: 10%"],
+      ["Up to ₩500 million: 20% (minus ₩10 million)"],
+      ["Up to ₩1 billion: 30% (minus ₩60 million)"],
+      ["Up to ₩3 billion: 40% (minus ₩160 million)"],
+      ["Over ₩3 billion: 50% (minus ₩460 million)"]
+    ] },
+    { "type": "h2", "text": "Other adjustments" },
+    { "type": "list", "items": [
+      ["Generation-skipping gifts (grandparent → grandchild): 30% surcharge, 40% if a minor receives over ₩2 billion"],
+      ["Gifts from the same group within 10 years are added together, and tax paid on them is credited"],
+      ["Filing on time earns a 3% credit"],
+      ["No tax if the tax base is under ₩500,000"]
+    ] },
+    { "type": "callout", "tone": "amber", "runs": ["Real estate is valued at market price, and a gift with a mortgage attached is taxed partly as a sale. For large gifts, check the ", { "text": "Hometax simulator", "href": "https://www.hometax.go.kr", "external": true }, " or consult a tax accountant."] }
+  ]
+}

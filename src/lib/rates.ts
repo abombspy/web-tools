@@ -4,7 +4,18 @@ import funRates from "@config/rates/fun.json";
 import laborRates from "@config/rates/labor.json";
 import livingRates from "@config/rates/living.json";
 import taxRates from "@config/rates/tax.json";
+import suneungSchedule from "@config/schedules/suneung.json";
+import type { CapitalGainsTaxRates } from "@/lib/calculators/capital-gains-tax";
+import type { CarTaxRates } from "@/lib/calculators/car-tax";
+import type { CityGasRates } from "@/lib/calculators/city-gas-bill";
+import type { ComprehensiveRealEstateTaxRates } from "@/lib/calculators/comprehensive-real-estate-tax";
+import type { DsrRates } from "@/lib/calculators/dsr";
 import type { EarnedIncomeSimplifiedTableParams } from "@/lib/calculators/earned-income-simplified-tax";
+import type { GiftTaxRates } from "@/lib/calculators/gift-tax";
+import type { InterimIncomeTaxRates } from "@/lib/calculators/interim-income-tax";
+import type { RegionalHealthInsuranceRates } from "@/lib/calculators/regional-health-insurance";
+import type { SuneungExam } from "@/lib/calculators/suneung-d-day";
+import type { YearEndSettlementParams } from "@/lib/calculators/year-end-tax-settlement";
 
 type RatedValue<T> = T & { source: string; verified: boolean; note?: string };
 
@@ -46,6 +57,10 @@ type LaborYear = {
     tiers: { maxMonth: number; rate: number; cap: number }[];
     floor: number;
   }>;
+  // 보험료율·장기요양 비율은 socialInsurance.healthInsurance 값을 쓰므로 여기엔 없다.
+  regionalHealthInsurance: RatedValue<
+    Omit<RegionalHealthInsuranceRates, "premiumRate" | "longTermCareRateOfHealthPremium">
+  >;
 };
 
 type IndustryExpenseRate = {
@@ -76,6 +91,11 @@ type TaxYear = {
     vatRate: number;
   }>;
   earnedIncomeSimplifiedTable: RatedValue<EarnedIncomeSimplifiedTableParams>;
+  interimIncomeTax: RatedValue<InterimIncomeTaxRates>;
+  giftTax: RatedValue<GiftTaxRates>;
+  capitalGainsTax: RatedValue<CapitalGainsTaxRates>;
+  comprehensiveRealEstateTax: RatedValue<ComprehensiveRealEstateTaxRates>;
+  yearEndTaxSettlement: RatedValue<YearEndSettlementParams>;
 };
 
 type ElectricityTier = { upTo: number | null; basicFee: number; unitPrice: number };
@@ -124,6 +144,9 @@ type LivingYear = {
     ruralSpecialTaxRate: number;
     ruralSpecialTaxAreaThresholdM2: number;
   }>;
+  carTax: RatedValue<CarTaxRates>;
+  cityGasBill: RatedValue<CityGasRates>;
+  dsr: RatedValue<DsrRates>;
 };
 
 type FunRates = {
@@ -172,6 +195,14 @@ export function resolveRateYear<T>(table: Record<string, T>, year: string, file:
 
 function getLaborYear(year: string) {
   return resolveRateYear(labor, year, "config/rates/labor.json").data;
+}
+
+/**
+ * tax.json에서 실제로 쓰이는 데이터의 연도. 새해 데이터가 아직 없으면 직전 연도로 대체되므로
+ * "몇 년 귀속 기준"을 화면에 표시할 때는 currentRateYear()가 아니라 이 값을 써야 한다.
+ */
+export function getTaxDataYear(year: string = currentRateYear()) {
+  return resolveRateYear(tax, year, "config/rates/tax.json").year;
 }
 
 function getTaxYear(year: string) {
@@ -230,6 +261,49 @@ export function getEarnedIncomeSimplifiedTable(year: string = currentRateYear())
   return getTaxYear(year).earnedIncomeSimplifiedTable;
 }
 
+export function getInterimIncomeTaxRates(year: string = currentRateYear()) {
+  return getTaxYear(year).interimIncomeTax;
+}
+
+export function getGiftTaxRates(year: string = currentRateYear()) {
+  return getTaxYear(year).giftTax;
+}
+
+export function getCapitalGainsTaxRates(year: string = currentRateYear()) {
+  return getTaxYear(year).capitalGainsTax;
+}
+
+export function getComprehensiveRealEstateTaxRates(year: string = currentRateYear()) {
+  return getTaxYear(year).comprehensiveRealEstateTax;
+}
+
+export function getYearEndTaxSettlementRates(year: string = currentRateYear()) {
+  return getTaxYear(year).yearEndTaxSettlement;
+}
+
+/** 지역가입자 건보료: 보험료율(근로자 부담률×2)·장기요양 비율은 직장가입자 요율과 같은 값을 합쳐 돌려준다. */
+export function getRegionalHealthInsuranceRates(year: string = currentRateYear()) {
+  const labor = getLaborYear(year);
+  const hi = labor.socialInsurance.healthInsurance;
+  return {
+    ...labor.regionalHealthInsurance,
+    premiumRate: Math.round(hi.employeeRate * 2 * 1e6) / 1e6,
+    longTermCareRateOfHealthPremium: hi.longTermCareRateOfHealthPremium,
+  };
+}
+
+export function getCarTaxRates(year: string = currentRateYear()) {
+  return getLivingYear(year).carTax;
+}
+
+export function getCityGasBillRates(year: string = currentRateYear()) {
+  return getLivingYear(year).cityGasBill;
+}
+
+export function getDsrRates(year: string = currentRateYear()) {
+  return getLivingYear(year).dsr;
+}
+
 export function getElectricityBillRates(year: string = currentRateYear()) {
   return getLivingYear(year).electricityBill;
 }
@@ -279,4 +353,10 @@ export function getAllHolidays() {
 
 export function getLottoFrequency() {
   return fun.lottoFrequency;
+}
+
+type SuneungSchedule = { exams: SuneungExam[]; source: string; verified: boolean; note: string };
+
+export function getSuneungSchedule(): SuneungSchedule {
+  return suneungSchedule;
 }

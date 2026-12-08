@@ -1,0 +1,18 @@
+{
+  "blocks": [
+    { "type": "p", "runs": ["DSR (debt service ratio) is ", { "text": "a year of principal and interest on all your loans divided by your annual income", "bold": true }, ". Korean banks cap it at 40%, and non-bank lenders at 50%."] },
+    { "type": "h2", "text": "Stress DSR" },
+    { "type": "p", "runs": ["To allow for future rate rises, lenders ", { "text": "add a stress rate to the actual rate", "bold": true }, " when computing the limit. The same income therefore supports a smaller loan."] },
+    { "type": "list", "items": [
+      ["Mortgages in the Seoul metro area and regulated areas: ", { "dynamic": "stressCapital" }],
+      ["Mortgages elsewhere: ", { "dynamic": "stressNonCapital" }, " (reduced rate through the end of 2026; check regulators' announcements for 2027)"]
+    ] },
+    { "type": "h2", "text": "How it is calculated" },
+    { "type": "list", "ordered": true, "items": [
+      ["Annual repayment limit = income × DSR cap (40% or 50%)"],
+      ["Available for the new loan = limit − annual payments on existing loans"],
+      ["The loan principal is solved backwards for equal monthly installments at (actual rate + stress rate)"]
+    ] },
+    { "type": "callout", "tone": "amber", "runs": ["Fixed, hybrid and periodic-reset loans apply only part of the stress rate, and lenders treat jeonse loans and credit lines differently. LTV and regional mortgage caps also apply, so ", { "text": "confirm your actual limit with the lender", "bold": true }, "."] }
+  ]
+}

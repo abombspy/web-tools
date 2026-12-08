@@ -25,6 +25,14 @@ export type CalculatorTool = {
   icon: string;
   /** 영문판(/en) 페이지가 있으면 true. text-cleanup(한국어 맞춤법 전용)만 false. */
   hasPageEn?: boolean;
+  /**
+   * 교차 노출: 이 도구의 실제 페이지가 다른 카테고리에 있을 때 그 카테고리 slug.
+   * 도구 URL이 /{카테고리}/{도구}라 기존 도구를 다른 카테고리로 옮기면 URL이 바뀌고,
+   * 정적 배포(GitHub Pages)는 서버 리다이렉트가 없어 색인된 주소가 404가 된다
+   * (.docs/to-do.md §5.1.1 "카테고리 배치 결정"). 그래서 옮기지 않고 목록에만 함께 보여준다.
+   * 링크는 homeCategory 기준으로 만들고, sitemap에는 중복으로 넣지 않는다.
+   */
+  homeCategory?: string;
 };
 
 /**
@@ -84,6 +92,7 @@ export const CATEGORIES: CalculatorCategory[] = [
       { slug: "weekly-holiday-pay", available: true, icon: "🏖️", hasPageEn: true },
       { slug: "part-time-wage", available: true, icon: "💰", hasPageEn: true },
       { slug: "annual-salary-net-pay", available: true, icon: "🧮", hasPageEn: true },
+      { slug: "year-end-tax-settlement", available: true, icon: "🧾", hasPageEn: true },
       { slug: "resignation-date-comparison", available: true, icon: "📦", hasPageEn: true },
       { slug: "annual-leave-pay", available: true, icon: "🌴", hasPageEn: true },
       { slug: "unemployment-benefit", available: true, icon: "🧳", hasPageEn: true },
@@ -111,6 +120,8 @@ export const CATEGORIES: CalculatorCategory[] = [
       { slug: "delivery-rider-net-income", available: true, icon: "🛵", hasPageEn: true },
       { slug: "ecommerce-margin", available: true, icon: "🛍️", hasPageEn: true },
       { slug: "customs-duty", available: true, icon: "✈️", hasPageEn: true },
+      { slug: "interim-income-tax", available: true, icon: "🗓️", hasPageEn: true },
+      { slug: "regional-health-insurance", available: true, icon: "🩺", hasPageEn: true },
     ],
   },
   {
@@ -134,6 +145,34 @@ export const CATEGORIES: CalculatorCategory[] = [
       { slug: "loan-repayment", available: true, icon: "🏦", hasPageEn: true },
       { slug: "moving-cost-estimate", available: true, icon: "🚚", hasPageEn: true },
       { slug: "acquisition-tax", available: true, icon: "📜", hasPageEn: true },
+      { slug: "car-tax", available: true, icon: "🚗", hasPageEn: true },
+      { slug: "city-gas-bill", available: true, icon: "🔥", hasPageEn: true },
+      { slug: "dsr", available: true, icon: "📊", hasPageEn: true },
+    ],
+  },
+  {
+    // 2026-12-08 신설(.docs/to-do.md §5.1.1). 부동산 보유·양도·증여 세금을 모은다.
+    // 취득세·중개수수료·전월세 전환율은 기존 URL(/living/...)을 유지한 채 교차 노출.
+    slug: "real-estate-tax",
+    phase: 2,
+    icon: "🏠",
+    theme: {
+      cardBg: "bg-lime-100",
+      titleText: "text-lime-800",
+      descText: "text-lime-600",
+      badgeBg: "bg-lime-100",
+      badgeText: "text-lime-700",
+      badgeHoverBg: "hover:bg-lime-200",
+    },
+    hasPage: true,
+    hasPageEn: true,
+    tools: [
+      { slug: "capital-gains-tax", available: true, icon: "💸", hasPageEn: true },
+      { slug: "comprehensive-real-estate-tax", available: true, icon: "🏢", hasPageEn: true },
+      { slug: "gift-tax", available: true, icon: "🎁", hasPageEn: true },
+      { slug: "acquisition-tax", available: true, icon: "📜", hasPageEn: true, homeCategory: "living" },
+      { slug: "real-estate-agent-fee", available: true, icon: "🤝", hasPageEn: true, homeCategory: "living" },
+      { slug: "jeonse-to-monthly-rent", available: true, icon: "🏘️", hasPageEn: true, homeCategory: "living" },
     ],
   },
   {
@@ -199,6 +238,7 @@ export const CATEGORIES: CalculatorCategory[] = [
       { slug: "gpa", available: true, icon: "📚", hasPageEn: true },
       { slug: "civil-service-passing-score", available: true, icon: "🏛️", hasPageEn: true },
       { slug: "toeic-opic-conversion", available: true, icon: "🗣️", hasPageEn: true },
+      { slug: "suneung-d-day", available: true, icon: "⏳", hasPageEn: true },
     ],
   },
   {

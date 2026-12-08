@@ -1,0 +1,14 @@
+{
+  "blocks": [
+    { "type": "p", "runs": ["Estimate this month's city gas bill from your meter reading (㎥) or the energy (MJ) shown on your bill."] },
+    { "type": "h2", "text": "How the bill is calculated" },
+    { "type": "list", "ordered": true, "items": [
+      ["Energy (MJ) = usage (㎥) × heat conversion factor (correction factor × unit heat value, about 42–43)"],
+      ["Usage charge = energy × price per MJ"],
+      [{ "text": "Bill = (basic fee + usage charge) × 1.1 (VAT)", "bold": true }]
+    ] },
+    { "type": "p", "runs": ["Defaults are Seoul City Gas residential rates (", { "dynamic": "unitPrice" }, ", basic fee ", { "dynamic": "basicFee" }, "). Cooking and heating use the same price."] },
+    { "type": "callout", "tone": "amber", "runs": ["Rates ", { "text": "differ by regional gas company", "bold": true }, " and may change every other month with fuel costs. Enter the price, basic fee and factor from your bill or local rate table for a closer estimate."] },
+    { "type": "note", "runs": ["Actual bills can differ due to the meter-reading date, meter replacement and discounts (large families, low-income households, etc.)."] }
+  ]
+}

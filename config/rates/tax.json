@@ -314,6 +314,198 @@
       "source": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=169798151&bylClsCd=110201 (소득세법 시행령 [별표 2] 근로소득 간이세액표, 2026. 2. 27. 개정)",
       "verified": true,
       "note": "별표2는 '근로소득공제·기본공제·특별소득공제 및 특별세액공제 중 일부·연금보험료공제·근로소득세액공제·세율을 반영해 계산한 금액'이라고만 밝히고 세부 산식 중 특별소득공제 일부(위 specialDeduction)·자녀 차감액·1,000만원 초과 산식만 명시한다. 나머지(연금보험료공제 4.5%·기준소득월액 39만~449만원, 근로소득세액공제 50만원 기준 55%/30%와 3,300만·5,500만·7,000만원 구간 한도)는 별표의 월급여 770천~10,000천원 646개 구간 × 공제대상가족 1~11명 = 7,106칸 전체와 대조해 역산한 값이다(2026-12-08). 각 구간의 중간값으로 계산하고 국민연금 보험료를 10원 미만 절사하면 7,099칸이 정확히 일치하고 나머지 7칸(월 1,160~1,410천원 저소득 구간)은 10원 차이. 현행 소득세법 조문 값(근로소득세액공제 130만원 기준 등)과 다른 이유는 간이세액표가 자체 산식으로 작성되기 때문이며, 실제 원천징수는 법령상 이 표의 금액을 따르므로 표 재현을 우선한다. 1,000만원(10,000천원) 지점 11개 값은 별표 원문 그대로 저장(at10000Thousand)."
+    },
+    "interimIncomeTax": {
+      "ratio": 0.5,
+      "minimumCollectible": 500000,
+      "installment": { "threshold": 10000000, "halfThreshold": 20000000 },
+      "source": "소득세법 제65조(중간예납), 제77조(분할납부), 제86조(소액 부징수) — 국세청 종합소득세 중간예납 안내",
+      "verified": true,
+      "note": "중간예납세액 = 중간예납기준액(직전 과세기간 결정세액 등) × 1/2, 11월 30일까지 고지·납부. 50만원 미만은 징수하지 않음. 1천만원 초과 시 납부기한 경과 후 2개월 이내 분납(2천만원 이하는 1천만원 초과분, 초과는 50% 이하). 개인지방소득세는 중간예납이 없다."
+    },
+    "giftTax": {
+      "brackets": [
+        { "upTo": 100000000, "rate": 0.1, "deduction": 0 },
+        { "upTo": 500000000, "rate": 0.2, "deduction": 10000000 },
+        { "upTo": 1000000000, "rate": 0.3, "deduction": 60000000 },
+        { "upTo": 3000000000, "rate": 0.4, "deduction": 160000000 },
+        { "upTo": null, "rate": 0.5, "deduction": 460000000 }
+      ],
+      "deductions": {
+        "spouse": 600000000,
+        "parentToAdultChild": 50000000,
+        "parentToMinorChild": 20000000,
+        "childToParent": 50000000,
+        "otherRelative": 10000000,
+        "other": 0
+      },
+      "marriageBirthDeduction": 100000000,
+      "generationSkipping": { "rate": 0.3, "minorOver": 2000000000, "minorRate": 0.4 },
+      "filingCreditRate": 0.03,
+      "minimumTaxBase": 500000,
+      "source": "상속세 및 증여세법 제26조·제53조·제53조의2·제55조·제57조·제58조·제69조 — 국세청 증여세 안내(https://www.nts.go.kr)",
+      "verified": true,
+      "note": "2026년 귀속 세율·공제 변동 없음(2024년 세법개정안의 세율 인하안은 국회에서 부결). 증여재산공제는 수증자 기준 10년 합산 한도: 배우자 6억, 직계존속→성년 5천만(미성년 2천만), 직계비속 5천만, 기타친족(6촌 혈족·4촌 인척) 1천만. 혼인·출산 공제는 직계존속으로부터 1억(혼인·출산 통합 한도). 세대생략 할증 30%(미성년자가 20억 초과 수증 시 40%), 신고세액공제 3%, 과세표준 50만원 미만 부과 안 함."
+    },
+    "capitalGainsTax": {
+      "brackets": [
+        { "upTo": 14000000, "rate": 0.06, "deduction": 0 },
+        { "upTo": 50000000, "rate": 0.15, "deduction": 1260000 },
+        { "upTo": 88000000, "rate": 0.24, "deduction": 5760000 },
+        { "upTo": 150000000, "rate": 0.35, "deduction": 15440000 },
+        { "upTo": 300000000, "rate": 0.38, "deduction": 19940000 },
+        { "upTo": 500000000, "rate": 0.4, "deduction": 25940000 },
+        { "upTo": 1000000000, "rate": 0.42, "deduction": 35940000 },
+        { "upTo": null, "rate": 0.45, "deduction": 65940000 }
+      ],
+      "nonTaxableThreshold": 1200000000,
+      "basicDeduction": 2500000,
+      "shortTermRates": { "under1Year": 0.7, "under2Years": 0.6 },
+      "longTermDeduction": {
+        "general": { "minYears": 3, "ratePerYear": 0.02, "maxRate": 0.3 },
+        "oneHouse": {
+          "minHoldingYears": 3,
+          "minResidenceYears": 2,
+          "holdingRatePerYear": 0.04,
+          "residenceRatePerYear": 0.04,
+          "maxEachRate": 0.4
+        }
+      },
+      "multiHomeSurcharge": { "from": "2026-05-10", "twoHomes": 0.2, "threePlusHomes": 0.3 },
+      "localIncomeTaxRate": 0.1,
+      "source": "소득세법 제89조·제95조·제103조·제104조, 시행령 제160조 — 국세청 양도소득세 안내. 다주택 중과 유예 종료(2026-05-09) 이후 양도분부터 중과 적용",
+      "verified": true,
+      "note": "세율표는 종합소득세 기본세율과 같다. 조정대상지역 다주택자 중과(2주택 +20%p, 3주택 이상 +30%p, 장특공 배제)는 시행령상 한시 배제가 2026-05-09로 끝나 2026-05-10 이후 양도분부터 적용. 2026-12-02 국회를 통과한 세법 개정(2027·2028년 양도분 중과 가산세율 조정, 2028년 이후 1주택 장특공 보유·거주 비율 조정 등)은 공포 전이라 반영하지 않았다 — 공포·시행령 확정 후 갱신(TODO)."
+    },
+    "comprehensiveRealEstateTax": {
+      "basicDeduction": { "general": 900000000, "oneHouse": 1200000000 },
+      "fairMarketRatio": 0.6,
+      "brackets": {
+        "upToTwoHomes": [
+          { "upTo": 300000000, "rate": 0.005 },
+          { "upTo": 600000000, "rate": 0.007 },
+          { "upTo": 1200000000, "rate": 0.01 },
+          { "upTo": 2500000000, "rate": 0.013 },
+          { "upTo": 5000000000, "rate": 0.015 },
+          { "upTo": 9400000000, "rate": 0.02 },
+          { "upTo": null, "rate": 0.027 }
+        ],
+        "threePlusHomes": [
+          { "upTo": 300000000, "rate": 0.005 },
+          { "upTo": 600000000, "rate": 0.007 },
+          { "upTo": 1200000000, "rate": 0.01 },
+          { "upTo": 2500000000, "rate": 0.02 },
+          { "upTo": 5000000000, "rate": 0.03 },
+          { "upTo": 9400000000, "rate": 0.04 },
+          { "upTo": null, "rate": 0.05 }
+        ]
+      },
+      "oneHouseCredit": {
+        "age": [
+          { "minAge": 60, "rate": 0.2 },
+          { "minAge": 65, "rate": 0.3 },
+          { "minAge": 70, "rate": 0.4 }
+        ],
+        "holding": [
+          { "minYears": 5, "rate": 0.2 },
+          { "minYears": 10, "rate": 0.4 },
+          { "minYears": 15, "rate": 0.5 }
+        ],
+        "maxCombined": 0.8
+      },
+      "ruralSpecialTaxRate": 0.2,
+      "propertyTax": {
+        "fairMarketRatio": { "general": 0.6, "oneHouse": 0.45 },
+        "brackets": [
+          { "upTo": 60000000, "rate": 0.001 },
+          { "upTo": 150000000, "rate": 0.0015 },
+          { "upTo": 300000000, "rate": 0.0025 },
+          { "upTo": null, "rate": 0.004 }
+        ]
+      },
+      "source": "종합부동산세법 제8조·제9조, 시행령 제2조의4·제4조의3, 지방세법 제111조 — 국세청 종합부동산세 안내(2026년 귀속)",
+      "verified": true,
+      "note": "2026년 귀속(2026-12 고지분) 기준: 기본공제 9억(1세대1주택 12억), 공정시장가액비율 60%, 2주택 이하 0.5~2.7% / 3주택 이상(과표 12억 초과) 2.0~5.0%. 재산세 1주택 공정시장가액비율 45%(공시 6억 초과분 특례, 2026년 연장 여부 재확인 필요). 2026-12-02 국회 통과 개정안(2027년 귀속부터 실거주 1주택 공제 14억 등)은 공포 전이라 미반영 — 공포 후 2027년 키로 추가(TODO). 세부담 상한은 전년도 세액이 필요해 다루지 않는다."
+    },
+    "yearEndTaxSettlement": {
+      "personalDeduction": { "basic": 1500000, "elderly": 1000000, "disabled": 2000000 },
+      "card": {
+        "thresholdRatio": 0.25,
+        "rates": { "credit": 0.15, "debitCash": 0.3, "marketTransit": 0.4 },
+        "basicLimit": [
+          {
+            "maxSalary": 70000000,
+            "byChildren": [3000000, 3500000, 4000000]
+          },
+          {
+            "maxSalary": null,
+            "byChildren": [2500000, 2750000, 3000000]
+          }
+        ],
+        "extraLimit": [
+          { "maxSalary": 70000000, "amount": 3000000 },
+          { "maxSalary": null, "amount": 2000000 }
+        ]
+      },
+      "earnedIncomeTaxCredit": {
+        "threshold": 1300000,
+        "lowRate": 0.55,
+        "highRate": 0.3,
+        "limits": [
+          {
+            "upTo": 33000000,
+            "from": 0,
+            "start": 740000,
+            "slope": 0,
+            "min": 740000
+          },
+          {
+            "upTo": 70000000,
+            "from": 33000000,
+            "start": 740000,
+            "slope": 0.008,
+            "min": 660000
+          },
+          {
+            "upTo": 120000000,
+            "from": 70000000,
+            "start": 660000,
+            "slope": 0.5,
+            "min": 500000
+          },
+          {
+            "upTo": null,
+            "from": 120000000,
+            "start": 500000,
+            "slope": 0.5,
+            "min": 200000
+          }
+        ]
+      },
+      "childCredit": { "one": 250000, "two": 550000, "perExtraOverTwo": 400000 },
+      "pensionAccount": {
+        "cap": 9000000,
+        "salaryThreshold": 55000000,
+        "highRate": 0.15,
+        "lowRate": 0.12
+      },
+      "monthlyRent": {
+        "maxSalary": 80000000,
+        "cap": 10000000,
+        "salaryThreshold": 55000000,
+        "highRate": 0.17,
+        "lowRate": 0.15
+      },
+      "insurance": { "cap": 1000000, "rate": 0.12 },
+      "medical": { "thresholdRatio": 0.03, "rate": 0.15, "cap": 7000000 },
+      "education": {
+        "rate": 0.15
+      },
+      "donation": { "rate": 0.15, "highRate": 0.3, "highThreshold": 10000000 },
+      "standardCredit": 130000,
+      "source": "소득세법 제47조·제50~52조·제59조~제59조의4, 조세특례제한법 제95조의2·제126조의2 — 국세청 연말정산 안내",
+      "verified": false,
+      "note": "2026년 귀속 연말정산 기준. 신용카드 기본한도의 자녀 수별 확대(총급여 7천 이하 300/350/400만원, 초과 250/275/300만원)와 자녀세액공제(1명 25만, 2명 55만, 3명째부터 1명당 40만)는 2025년 세법개정 보도 기준이라 국세청 2026년 귀속 안내서 공개 후 재확인 필요(TODO). 근로소득세액공제는 법 조문 값(130만원 기준 55%/30%, 총급여별 한도 74만→66만→50만→20만)."
     }
   }
 }

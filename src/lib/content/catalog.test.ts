@@ -12,7 +12,8 @@ describe("catalog content integrity", () => {
         `missing KO category text for "${category.slug}"`,
       ).toBeDefined();
       for (const tool of category.tools ?? []) {
-        const toolsForCategory = categoriesKo.tools[category.slug as keyof typeof categoriesKo.tools] as
+        const home = tool.homeCategory ?? category.slug;
+        const toolsForCategory = categoriesKo.tools[home as keyof typeof categoriesKo.tools] as
           | Record<string, unknown>
           | undefined;
         expect(toolsForCategory?.[tool.slug], `missing KO tool text for "${category.slug}/${tool.slug}"`).toBeDefined();
@@ -29,7 +30,8 @@ describe("catalog content integrity", () => {
       if (!category.hasPageEn) continue;
 
       for (const tool of category.tools ?? []) {
-        const toolsForCategory = categoriesEn.tools[category.slug as keyof typeof categoriesEn.tools] as
+        const home = tool.homeCategory ?? category.slug;
+        const toolsForCategory = categoriesEn.tools[home as keyof typeof categoriesEn.tools] as
           | Record<string, unknown>
           | undefined;
         const enToolText = toolsForCategory?.[tool.slug];

@@ -1,0 +1,18 @@
+{
+  "blocks": [
+    { "type": "p", "runs": ["Selling a home at a gain triggers capital gains tax plus local income tax (10% of it). This calculator covers ", { "text": "individuals selling a home", "bold": true }, " (not presale rights, land or commercial property)."] },
+    { "type": "h2", "text": "One-household-one-home exemption" },
+    { "type": "p", "runs": ["A household selling its only home after ", { "text": "holding it 2+ years", "bold": true }, " (and living there 2+ years if it was in a regulated area when bought) is ", { "text": "exempt up to a ₩1.2 billion sale price", "bold": true }, ". Above that, only the share (price − ₩1.2B) ÷ price of the gain is taxed."] },
+    { "type": "h2", "text": "Steps" },
+    { "type": "list", "ordered": true, "items": [
+      ["Gain = sale price − purchase price − deductible expenses"],
+      ["Long-term holding deduction: 2% a year from 3 years (max 30%). For an exempt-type single home lived in 2+ years: 4% per year held + 4% per year lived (max 80%)"],
+      ["Basic deduction ₩2.5 million a year"],
+      ["Rates: 70% if held under 1 year, 60% under 2 years, otherwise 6–45% progressive"]
+    ] },
+    { "type": "h2", "text": "Multi-home surcharge" },
+    { "type": "p", "runs": ["When a household with 2+ homes sells one in a regulated area, ", { "text": "20%p (2 homes) or 30%p (3+ homes)", "bold": true }, " is added to the rate and no long-term holding deduction applies. The grace period ended May 9, 2026, so it applies to sales from ", { "dynamic": "surchargeFrom" }, "."] },
+    { "type": "callout", "tone": "amber", "runs": [{ "text": "Tax law amendments passed by the National Assembly on December 2, 2026", "bold": true }, " (adjusted surcharges for 2027–2028 sales, changes to the single-home holding deduction from 2028, etc.) have not been promulgated yet and are not reflected."] },
+    { "type": "note", "runs": ["Inherited or gifted homes, temporary two-home cases, reduced-tax homes and carry-over taxation are calculated differently. Check with the ", { "text": "Hometax simulator", "href": "https://www.hometax.go.kr", "external": true }, " before filing."] }
+  ]
+}

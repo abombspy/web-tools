@@ -9,7 +9,8 @@ import {
 
 export type Locale = "ko" | "en";
 
-export type LocalizedTool = CalculatorTool & { name: string; tagline: string };
+/** path: 로케일 접두사(/en) 없는 도구 경로. 교차 노출 도구는 homeCategory 기준. */
+export type LocalizedTool = CalculatorTool & { name: string; tagline: string; path: string };
 export type LocalizedCategory = Omit<CalculatorCategory, "tools"> & {
   name: string;
   description: string;
@@ -63,8 +64,9 @@ export function getCategories(locale: Locale): LocalizedCategory[] {
       tools: category.tools
         ?.filter((tool) => locale === "ko" || tool.hasPageEn)
         .map((tool) => {
-          const toolText = requireToolText(catalog, locale, category.slug, tool.slug);
-          return { ...tool, name: toolText.name, tagline: toolText.tagline };
+          const home = tool.homeCategory ?? category.slug;
+          const toolText = requireToolText(catalog, locale, home, tool.slug);
+          return { ...tool, name: toolText.name, tagline: toolText.tagline, path: `/${home}/${tool.slug}` };
         }),
     };
   });

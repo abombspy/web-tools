@@ -10,7 +10,11 @@
     },
     "living": {
       "name": "생활·주거",
-      "description": "전기요금, 전월세 전환율, 중개수수료, 대출 상환, 이사 비용 계산기"
+      "description": "전기·가스요금, 자동차세, 전월세 전환율, 중개수수료, 대출·DSR, 이사 비용, 취득세 계산기"
+    },
+    "real-estate-tax": {
+      "name": "부동산·세금",
+      "description": "양도소득세, 종합부동산세, 증여세와 취득세·중개수수료 계산기"
     },
     "parenting-health": {
       "name": "육아·건강",
@@ -38,6 +42,7 @@
       "weekly-holiday-pay": { "name": "주휴수당 계산기", "tagline": "쉬어도 받는 돈, 얼마일까?" },
       "part-time-wage": { "name": "알바 월급 계산기", "tagline": "4대보험 떼고 실수령액은?" },
       "annual-salary-net-pay": { "name": "연봉 실수령액 계산기", "tagline": "연봉 4천이면 한 달에 얼마?" },
+      "year-end-tax-settlement": { "name": "연말정산 미리보기", "tagline": "13월의 월급일까, 세금일까" },
       "resignation-date-comparison": { "name": "퇴사 시점 비교 계산기", "tagline": "언제 나가야 더 유리할까?" },
       "annual-leave-pay": { "name": "연차수당 계산기", "tagline": "못 쓴 연차, 돈으로 받으면?" },
       "unemployment-benefit": { "name": "실업급여 모의 계산기", "tagline": "다음 스텝을 준비하는 동안" },
@@ -49,7 +54,9 @@
       "income-tax-estimate": { "name": "종합소득세 예상 계산기", "tagline": "올해 낼 세금 미리 가늠해보기" },
       "delivery-rider-net-income": { "name": "배달 라이더 순수익 계산기", "tagline": "오늘 진짜 번 돈은 얼마?" },
       "ecommerce-margin": { "name": "스마트스토어·쿠팡 마진 계산기", "tagline": "수수료 빼면 남는 이익은?" },
-      "customs-duty": { "name": "해외직구 관세 계산기", "tagline": "면세 한도, 나는 안전할까?" }
+      "customs-duty": { "name": "해외직구 관세 계산기", "tagline": "면세 한도, 나는 안전할까?" },
+      "interim-income-tax": { "name": "종합소득세 중간예납 계산기", "tagline": "11월에 미리 내는 세금" },
+      "regional-health-insurance": { "name": "지역가입자 건강보험료 계산기", "tagline": "소득·재산으로 보는 건보료" }
     },
     "living": {
       "electricity-bill": { "name": "전기요금 계산기", "tagline": "이번 달 전기세, 미리 확인" },
@@ -57,7 +64,15 @@
       "real-estate-agent-fee": { "name": "중개수수료 계산기", "tagline": "복비, 얼마가 적당할까?" },
       "loan-repayment": { "name": "대출 이자·상환 계산기", "tagline": "매달 갚을 돈, 정확히 계산" },
       "moving-cost-estimate": { "name": "이사 비용 견적 계산기", "tagline": "이사비, 대략 얼마 들까?" },
-      "acquisition-tax": { "name": "취득세 계산기", "tagline": "집 살 때 내는 세금, 미리 확인" }
+      "acquisition-tax": { "name": "취득세 계산기", "tagline": "집 살 때 내는 세금, 미리 확인" },
+      "car-tax": { "name": "자동차세 계산기", "tagline": "배기량·연식별 세금과 연납 할인" },
+      "city-gas-bill": { "name": "도시가스요금 계산기", "tagline": "이번 달 가스비 미리 계산" },
+      "dsr": { "name": "DSR 대출한도 계산기", "tagline": "스트레스 DSR로 보는 주담대 한도" }
+    },
+    "real-estate-tax": {
+      "capital-gains-tax": { "name": "양도소득세 계산기", "tagline": "집 팔 때 세금, 비과세부터 확인" },
+      "comprehensive-real-estate-tax": { "name": "종합부동산세 계산기", "tagline": "공시가격으로 보는 보유세" },
+      "gift-tax": { "name": "증여세 계산기", "tagline": "가족에게 주면 세금은 얼마?" }
     },
     "parenting-health": {
       "baby-growth-percentile": { "name": "아기 개월수·성장 백분위 계산기", "tagline": "우리 아기, 또래보다 어떨까?" },
@@ -77,7 +92,8 @@
       "grade-conversion": { "name": "내신·수능 등급 환산 계산기", "tagline": "내 점수는 몇 등급일까?" },
       "gpa": { "name": "학점 평균(GPA) 계산기", "tagline": "이번 학기 평점, 미리 계산" },
       "civil-service-passing-score": { "name": "공무원 시험 합격선 비교 도구", "tagline": "내 점수, 합격선과 비교해보기" },
-      "toeic-opic-conversion": { "name": "토익·오픽 점수 환산표", "tagline": "점수 환산, 헷갈릴 때" }
+      "toeic-opic-conversion": { "name": "토익·오픽 점수 환산표", "tagline": "점수 환산, 헷갈릴 때" },
+      "suneung-d-day": { "name": "수능 D-day 계산기", "tagline": "수능까지 남은 날과 공부 시간" }
     },
     "text-file": {
       "character-count": { "name": "글자수 세기", "tagline": "자소서 글자수, 딱 맞게" },

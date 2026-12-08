@@ -1,0 +1,15 @@
+{
+  "blocks": [
+    { "type": "p", "runs": ["Count the days until the next College Scholastic Ability Test (CSAT, 수능). Enter your daily study hours to see ", { "text": "how many hours you can study before the exam", "bold": true }, "."] },
+    { "type": "h2", "text": "CSAT schedule" },
+    { "type": "dynamic", "id": "schedule" },
+    { "type": "p", "runs": ["The CSAT is usually held on the third Thursday of November, and the Ministry of Education announces the plan about a year ahead. Before the next date is announced, you can enter one yourself."] },
+    { "type": "h2", "text": "How it is calculated" },
+    { "type": "list", "items": [
+      ["Days left = exam date − as-of date (exam day is D-Day)"],
+      ["Study days = days left × (7 − rest days) ÷ 7"],
+      ["Total study hours = study days × hours per day"]
+    ] },
+    { "type": "callout", "tone": "blue", "runs": ["For the June/September mock exams and registration dates, see ", { "text": "KICE", "href": "https://www.suneung.re.kr", "external": true }, "."] }
+  ]
+}

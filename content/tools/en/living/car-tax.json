@@ -1,0 +1,18 @@
+{
+  "blocks": [
+    { "type": "p", "runs": ["Car tax on a private passenger car in Korea is paid in ", { "text": "June (1st half) and December (2nd half)", "bold": true }, ". It depends on engine size and vehicle age, plus a 30% local education tax (Local Tax Act Article 127)."] },
+    { "type": "h2", "text": "Tax per cc (non-commercial passenger cars)" },
+    { "type": "list", "items": [
+      ["Up to 1,000cc: ₩80 per cc"],
+      ["Up to 1,600cc: ₩140 per cc"],
+      ["Over 1,600cc: ₩200 per cc"],
+      ["Electric, hydrogen and other cars: ₩100,000 a year (₩130,000 with education tax)"]
+    ] },
+    { "type": "p", "runs": ["The bands are not progressive: a 2,000cc car pays ", { "text": "2,000 × ₩200 = ₩400,000 a year", "bold": true }, ". Hybrids are taxed by displacement."] },
+    { "type": "h2", "text": "Age reduction" },
+    { "type": "p", "runs": ["From the year the car turns 3, the tax drops 5% a year, up to 50% (12 years or more). Age = tax year − first registration year + 1. ", { "text": "Cars first registered in July or later count one year less for the 1st half", "bold": true }, "."] },
+    { "type": "h2", "text": "January lump-sum discount" },
+    { "type": "p", "runs": ["Paying the whole year in January (16th–31st) takes 5% off the tax for the remaining period (February 1–December 31), about 4.6% of the annual amount. You can also pay ahead in March, June or September for a smaller discount."] },
+    { "type": "callout", "tone": "amber", "runs": ["The lump-sum discount has changed several times (10% in 2022 → 5% in 2026). Check your bill or ", { "text": "Wetax", "href": "https://www.wetax.go.kr", "external": true }, ". Commercial vehicles, vans, trucks and the prorated first year are not covered."] }
+  ]
+}

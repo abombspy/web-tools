@@ -10,7 +10,11 @@
     },
     "living": {
       "name": "Housing & Bills",
-      "description": "Electricity bills, loan repayment, and moving cost estimates."
+      "description": "Electricity and gas bills, car tax, rent conversion, agent fees, loans and DSR, moving costs, and acquisition tax."
+    },
+    "real-estate-tax": {
+      "name": "Property & Tax",
+      "description": "Capital gains tax, comprehensive real estate tax, gift tax, plus acquisition tax and agent fees."
     },
     "parenting-health": {
       "name": "Family & Health",
@@ -38,6 +42,7 @@
       "weekly-holiday-pay": { "name": "Weekly Holiday Pay Calculator", "tagline": "Paid rest day — how much do you get?" },
       "part-time-wage": { "name": "Part-Time Wage Calculator", "tagline": "What's left after the 4 insurances?" },
       "annual-salary-net-pay": { "name": "Annual Salary Take-Home Calculator", "tagline": "Your monthly pay after taxes and insurance" },
+      "year-end-tax-settlement": { "name": "Year-End Tax Settlement Preview", "tagline": "Refund or extra tax?" },
       "resignation-date-comparison": { "name": "Resignation Date Comparator", "tagline": "Which date works out better?" },
       "annual-leave-pay": { "name": "Annual Leave Payout Calculator", "tagline": "Cash out your unused leave days" },
       "unemployment-benefit": { "name": "Unemployment Benefit Estimator", "tagline": "While you plan your next step" },
@@ -49,7 +54,9 @@
       "income-tax-estimate": { "name": "Income Tax Estimator", "tagline": "Get a rough estimate of this year's tax" },
       "delivery-rider-net-income": { "name": "Delivery Rider Net Income Calculator", "tagline": "What did you really earn today?" },
       "ecommerce-margin": { "name": "E-Commerce Margin Calculator", "tagline": "What's left after fees?" },
-      "customs-duty": { "name": "Overseas Purchase Customs Duty Calculator", "tagline": "Am I under the duty-free limit?" }
+      "customs-duty": { "name": "Overseas Purchase Customs Duty Calculator", "tagline": "Am I under the duty-free limit?" },
+      "interim-income-tax": { "name": "Interim Income Tax Calculator", "tagline": "The November prepayment" },
+      "regional-health-insurance": { "name": "Regional Health Insurance Calculator", "tagline": "Premiums for the self-employed" }
     },
     "living": {
       "electricity-bill": { "name": "Electricity Bill Calculator", "tagline": "Check this month's bill in advance" },
@@ -57,7 +64,15 @@
       "real-estate-agent-fee": { "name": "Real Estate Agent Fee Calculator", "tagline": "What's a fair brokerage fee?" },
       "loan-repayment": { "name": "Loan Repayment Calculator", "tagline": "See exactly what you'll owe each month" },
       "moving-cost-estimate": { "name": "Moving Cost Estimator", "tagline": "Roughly how much will moving cost?" },
-      "acquisition-tax": { "name": "Acquisition Tax Calculator", "tagline": "Know the tax before you buy a home" }
+      "acquisition-tax": { "name": "Acquisition Tax Calculator", "tagline": "Know the tax before you buy a home" },
+      "car-tax": { "name": "Car Tax Calculator", "tagline": "Annual tax by engine size and age" },
+      "city-gas-bill": { "name": "City Gas Bill Calculator", "tagline": "Estimate this month's gas bill" },
+      "dsr": { "name": "DSR Loan Limit Calculator", "tagline": "Mortgage limit under stress DSR" }
+    },
+    "real-estate-tax": {
+      "capital-gains-tax": { "name": "Capital Gains Tax Calculator", "tagline": "Tax when you sell a home" },
+      "comprehensive-real-estate-tax": { "name": "Comprehensive Real Estate Tax Calculator", "tagline": "Annual holding tax on homes" },
+      "gift-tax": { "name": "Gift Tax Calculator", "tagline": "Tax on gifts to family" }
     },
     "parenting-health": {
       "baby-growth-percentile": { "name": "Baby Growth Percentile Calculator", "tagline": "How does my baby compare to peers?" },
@@ -77,7 +92,8 @@
       "grade-conversion": { "name": "Korean School Grade Converter", "tagline": "What grade is my score?" },
       "gpa": { "name": "GPA Calculator", "tagline": "Calculate this semester's average" },
       "civil-service-passing-score": { "name": "Civil Service Exam Score Comparison", "tagline": "Compare your score to past cutoffs" },
-      "toeic-opic-conversion": { "name": "TOEIC/OPIc Score Conversion Table", "tagline": "Confused about score conversion?" }
+      "toeic-opic-conversion": { "name": "TOEIC/OPIc Score Conversion Table", "tagline": "Confused about score conversion?" },
+      "suneung-d-day": { "name": "CSAT D-Day Counter", "tagline": "Days and study hours left" }
     },
     "text-file": {
       "character-count": { "name": "Character Counter", "tagline": "Get your word count exactly right" },
