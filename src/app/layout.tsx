@@ -32,8 +32,7 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   // 구글 서치 콘솔 + 네이버 서치어드바이저 사이트 소유권 확인(2026-09-23).
-  // 네이버는 호스트(도메인) 단위 확인이라, 커스텀 도메인 연결 시 그 도메인에서도
-  // 다시 확인해야 할 수 있음(§6.2 커스텀 도메인 전환 참고).
+  // 네이버는 호스트(도메인) 단위 확인이라 루트 저장소(abombspy.github.io)에도 같은 태그를 둔다.
   verification: {
     google: "InoHQKXzv6QGp6P1oio0mZGAI0ZbKTPx_XD-3I-mSE4",
     other: {

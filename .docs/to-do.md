@@ -26,9 +26,8 @@
   `metadata.verification.other`) — 네이버는 호스트(도메인) 단위 확인이라, `web-tools`
   저장소뿐 아니라 루트 도메인(`https://abombspy.github.io/`)을 서비스하는 별도 저장소
   (`abombspy/abombspy.github.io`)의 `index.html`에도 동일한 메타태그를 추가함.
-- ✅ `SITE_URL`(`src/lib/site-config.ts`)이 아직 연결 전인 커스텀 도메인
-  (`web-tools.gssystems.co.kr`)을 가리키고 있던 걸 실제 배포 주소
-  (`https://abombspy.github.io/web-tools`)로 수정 — sitemap.xml/robots.txt/OG url/
+- ✅ `SITE_URL`(`src/lib/site-config.ts`)이 실제 배포 주소와 다른 주소를 가리키고 있던 걸
+  실제 배포 주소(`https://abombspy.github.io/web-tools`)로 수정 — sitemap.xml/robots.txt/OG url/
   JSON-LD가 전부 이 값을 참조하므로 한 곳만 고치면 전체 반영됨. 이 수정 전에는
   sitemap.xml이 위치한 도메인과 그 안의 `<loc>` URL 도메인이 서로 달라(구글 sitemap
   규격 위반) 구글이 "sitemap을 찾을 수 없음"으로 표시했을 가능성이 있음 — 지금은 해소됨.
@@ -39,10 +38,6 @@
     (SITE_URL 수정 전 상태가 캐시돼 있을 수 있어, 삭제·재제출로 재크롤링 유도 권장).
   - 네이버 서치어드바이저에도 sitemap 제출(`https://abombspy.github.io/web-tools/sitemap.xml`).
   - 재제출 후에도 상태 갱신까지 수 시간~1~2일 걸릴 수 있음(정상적인 지연이며 문제 아님).
-- 나중에 커스텀 도메인(`web-tools.gssystems.co.kr`)을 실제로 연결하면: (1) `SITE_URL`을
-  그 도메인으로 다시 변경, (2) 구글·네이버 양쪽에 새 도메인 속성을 추가해 재확인, (3) 루트
-  저장소(`abombspy.github.io`)는 그때부터 커스텀 도메인이 자체 루트를 가지므로 소유권
-  확인 메타태그 유지 여부를 다시 판단해야 함.
 
 ## 1. 방금 만든 공유 기능과 바로 이어지는 것
 

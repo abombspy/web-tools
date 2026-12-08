@@ -1,10 +1,9 @@
 import type { NextConfig } from "next";
 import path from "path";
 
-// 커스텀 도메인이 연결되기 전, GitHub Pages 기본 주소(abombspy.github.io/web-tools)로
-// 임시 확인할 때만 서브패스가 필요하다. 워크플로(.github/workflows/deploy.yml)에서
-// GITHUB_PAGES_BASE_PATH=/web-tools 를 넣어 빌드하면 이 값이 적용되고, 로컬
-// 개발(npm run dev/build)과 커스텀 도메인 연결 후에는 비워둬서 루트로 서비스한다.
+// GitHub Pages 프로젝트 주소(abombspy.github.io/web-tools)는 서브패스 아래에서 서비스된다.
+// 워크플로(.github/workflows/deploy.yml)에서 GITHUB_PAGES_BASE_PATH=/web-tools 를 넣어
+// 빌드하면 이 값이 적용되고, 로컬 개발(npm run dev/build)에서는 비워둬서 루트로 서비스한다.
 const basePath = process.env.GITHUB_PAGES_BASE_PATH || "";
 
 const nextConfig: NextConfig = {
