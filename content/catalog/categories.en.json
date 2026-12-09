@@ -22,7 +22,7 @@
     },
     "date-time": {
       "name": "Date & Time",
-      "description": "D-day countdowns, Korean age, military discharge dates, business days, and time zones."
+      "description": "D-day countdowns, Korean age, lunar–solar dates, military discharge dates, business days, and time zones."
     },
     "student": {
       "name": "Student",
@@ -34,7 +34,7 @@
     },
     "fun": {
       "name": "Fun & Viral",
-      "description": "MBTI test, name compatibility, random pickers, lunch roulette, and nickname generator."
+      "description": "MBTI test, name compatibility, random pickers, lunch roulette, nickname and password generators."
     }
   },
   "tools": {
@@ -86,7 +86,8 @@
       "age-zodiac": { "name": "Korean Age & Zodiac Calculator", "tagline": "How old am I in Korean age?" },
       "military-discharge-date": { "name": "Military Discharge Date Calculator", "tagline": "Counting down to discharge day" },
       "business-days": { "name": "Business Days Calculator", "tagline": "Working days only, holidays excluded" },
-      "time-difference": { "name": "Time Zone Difference Calculator", "tagline": "What time is it over there?" }
+      "time-difference": { "name": "Time Zone Difference Calculator", "tagline": "What time is it over there?" },
+      "lunar-solar-converter": { "name": "Korean Lunar–Solar Calendar Converter", "tagline": "When is your lunar birthday this year?" }
     },
     "student": {
       "grade-conversion": { "name": "Korean School Grade Converter", "tagline": "What grade is my score?" },
@@ -110,6 +111,7 @@
       "lunch-roulette": { "name": "Lunch Menu Roulette", "tagline": "What to eat today? Decided." },
       "nickname-generator": { "name": "Nickname Generator", "tagline": "Get a fun nickname instantly" },
       "lotto-number-generator": { "name": "Lotto Number Generator", "tagline": "6 truly unbiased random picks" },
+      "password-generator": { "name": "Password Generator", "tagline": "Strong random passwords in one click" },
       "recommended-combos": { "name": "Recommended Combos", "tagline": "Tool combos that go well together" }
     }
   }

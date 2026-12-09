@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useKstToday } from "@/components/calc/useKstToday";
 import content from "@content/tools/ko/date-time/age-zodiac.json";
 import ResultShareCard from "@/components/ResultShareCard";
 import { calculateAgeZodiac } from "@/lib/calculators/age-zodiac";
@@ -9,7 +10,10 @@ const { zodiacNames } = content;
 
 export default function Calculator() {
   const [birthDate, setBirthDate] = useState("");
-  const [asOfDate, setAsOfDate] = useState("");
+  // 기준일은 기본으로 오늘(방문 시점 KST). 사용자가 바꾸면 그 값을 쓴다.
+  const today = useKstToday();
+  const [asOfInput, setAsOfDate] = useState<string | null>(null);
+  const asOfDate = asOfInput ?? today;
 
   const birth = birthDate ? new Date(birthDate) : null;
   const asOf = asOfDate ? new Date(asOfDate) : null;
@@ -40,7 +44,7 @@ export default function Calculator() {
           />
         </label>
         <label className="flex flex-col gap-1 text-sm">
-          기준일 (오늘 날짜)
+          기준일 (기본: 오늘)
           <input
             type="date"
             className="rounded-xl border-2 border-zinc-200 px-3 py-2 focus:border-amber-400 focus:outline-none dark:border-white/20 dark:bg-transparent"

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import ResultShareCard from "@/components/ResultShareCard";
 import {
   ACCENT_HEX,
@@ -22,6 +22,7 @@ import {
   type SuneungExam,
 } from "@/lib/calculators/suneung-d-day";
 import { isValidDateString } from "@/lib/calculators/tax-utils";
+import { useKstToday } from "@/components/calc/useKstToday";
 
 const T = {
   ko: {
@@ -58,14 +59,9 @@ const T = {
   },
 };
 
-// 정적 빌드 시점이 아니라 방문 시점의 한국 날짜를 쓰기 위해 클라이언트에서만 읽는다
-// (서버 렌더 값은 ""라 하이드레이션 불일치가 없다).
-const noopSubscribe = () => () => {};
-const kstToday = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-
 export default function Calculator({ exams, locale = "ko" }: { exams: SuneungExam[]; locale?: "ko" | "en" }) {
   const t = T[locale];
-  const today = useSyncExternalStore(noopSubscribe, kstToday, () => "");
+  const today = useKstToday();
   const [examInput, setExamInput] = useState("");
   const [asOfInput, setAsOfInput] = useState("");
   const [hours, setHours] = useState("6");

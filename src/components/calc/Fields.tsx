@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 // 마크업(라벨 + 테두리 입력창, 오류 목록, 결과 줄)을 그대로 옮긴 것이라 화면 모양은 같다.
 // Tailwind는 클래스명을 정적으로 스캔하므로 테마 색은 완성된 문자열 맵으로만 고른다.
 
-export type Accent = "orange" | "rose" | "sky" | "lime" | "indigo";
+export type Accent = "orange" | "rose" | "sky" | "lime" | "indigo" | "amber" | "violet";
 
 const FOCUS: Record<Accent, string> = {
   orange: "focus:border-orange-400",
@@ -14,6 +14,8 @@ const FOCUS: Record<Accent, string> = {
   sky: "focus:border-sky-400",
   lime: "focus:border-lime-400",
   indigo: "focus:border-indigo-400",
+  amber: "focus:border-amber-400",
+  violet: "focus:border-violet-400",
 };
 
 const BOX_BORDER: Record<Accent, string> = {
@@ -22,6 +24,8 @@ const BOX_BORDER: Record<Accent, string> = {
   sky: "border-sky-100",
   lime: "border-lime-100",
   indigo: "border-indigo-100",
+  amber: "border-amber-100",
+  violet: "border-violet-100",
 };
 
 export const ACCENT_HEX: Record<Accent, string> = {
@@ -30,6 +34,8 @@ export const ACCENT_HEX: Record<Accent, string> = {
   sky: "#0ea5e9",
   lime: "#84cc16",
   indigo: "#6366f1",
+  amber: "#f59e0b",
+  violet: "#8b5cf6",
 };
 
 const inputClass = (accent: Accent) =>

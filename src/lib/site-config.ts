@@ -216,6 +216,7 @@ export const CATEGORIES: CalculatorCategory[] = [
       { slug: "military-discharge-date", available: true, icon: "🪖", hasPageEn: true },
       { slug: "business-days", available: true, icon: "🗓️", hasPageEn: true },
       { slug: "time-difference", available: true, icon: "🌐", hasPageEn: true },
+      { slug: "lunar-solar-converter", available: true, icon: "🌙", hasPageEn: true },
     ],
   },
   {
@@ -287,6 +288,7 @@ export const CATEGORIES: CalculatorCategory[] = [
       { slug: "lunch-roulette", available: true, icon: "🍱", hasPageEn: true },
       { slug: "nickname-generator", available: true, icon: "🐣", hasPageEn: true },
       { slug: "lotto-number-generator", available: true, icon: "🎰", hasPageEn: true },
+      { slug: "password-generator", available: true, icon: "🔐", hasPageEn: true },
       { slug: "recommended-combos", available: true, icon: "✨", hasPageEn: true },
     ],
   },

@@ -1,0 +1,15 @@
+{
+  "blocks": [
+    { "type": "p", "runs": ["Convert solar (Gregorian) dates to the Korean lunar calendar and back. For a lunar birthday or memorial rite, it also lists ", { "text": "the solar date this year and the next few years", "bold": true }, "."] },
+    { "type": "h2", "text": "Korean lunar calendar" },
+    { "type": "p", "runs": ["It uses the Korea Astronomy and Space Science Institute (KASI) calendar data. Korean and Chinese lunar calendars follow the same rules but use different reference time zones (135°E vs 120°E), so ", { "text": "the first day of a month can differ by one day in some years", "bold": true }, "."] },
+    { "type": "h2", "text": "Leap months and the 30th" },
+    { "type": "list", "items": [
+      ["About every three years the lunar calendar repeats a month as a ", { "text": "leap month", "bold": true }, ". When converting a leap-month date, tick \"Leap month\"; if that year has no such leap month, you will see an error."],
+      ["A lunar month has 29 or 30 days. If your lunar birthday is the 30th and that month has only 29 days in a given year, the 29th (last day) is used, as is customary."]
+    ] },
+    { "type": "h2", "text": "Ganji and zodiac animal" },
+    { "type": "p", "runs": ["Results include the sexagenary (ganji) year, month and day, and the ", { "text": "zodiac animal based on the Lunar New Year", "bold": true }, ". For births in January–early February this may differ from the simplified animal in the ", { "text": "Korean Age & Zodiac Calculator", "href": "/en/date-time/age-zodiac" }, "."] },
+    { "type": "note", "runs": ["Supported range: February 13, 1000 to December 31, 2050 (solar). Official data: ", { "text": "KASI", "href": "https://astro.kasi.re.kr", "external": true }, "."] }
+  ]
+}

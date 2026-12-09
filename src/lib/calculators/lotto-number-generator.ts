@@ -12,21 +12,11 @@
 //   방식(부분 Fisher–Yates)을 쓴다 — 이러면 풀 크기가 줄어들 때마다 다시 편향 없는
 //   범위로 거부 샘플링하므로 전체 6개 조합이 균등 분포를 유지한다.
 
+import { secureRandomInt } from "./secure-random";
+
 const MIN_NUMBER = 1;
 const MAX_NUMBER = 45;
 const NUMBERS_PER_GAME = 6;
-
-function secureRandomInt(maxExclusive: number): number {
-  const range = 0x100000000; // 2^32, Uint32 값의 가짓수
-  const limit = range - (range % maxExclusive); // range 이하에서 maxExclusive의 배수인 가장 큰 경계
-  const buf = new Uint32Array(1);
-  let value: number;
-  do {
-    crypto.getRandomValues(buf);
-    value = buf[0];
-  } while (value >= limit); // 편향 구간(경계 이상)에 걸리면 다시 뽑음
-  return value % maxExclusive;
-}
 
 function generateOneGame(): number[] {
   const pool: number[] = [];
