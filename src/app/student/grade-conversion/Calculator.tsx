@@ -66,8 +66,8 @@ export default function Calculator() {
               value={system}
               onChange={(e) => setSystem(e.target.value as GradeSystem)}
             >
-              <option value="5-tier">5등급제(2026년 고1·고2)</option>
-              <option value="9-tier">9등급제(2026년 고3)</option>
+              <option value="5-tier">5등급제(2025년 이후 고교 입학생)</option>
+              <option value="9-tier">9등급제(2024년 이전 고교 입학생)</option>
             </select>
           </label>
           <label className="flex flex-col gap-1 text-sm">

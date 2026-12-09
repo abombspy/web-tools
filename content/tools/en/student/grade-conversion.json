@@ -1,6 +1,6 @@
 {
   "blocks": [
-    { "type": "h2", "text": "2026 is a transition year for school grading" },
+    { "type": "h2", "text": "Your grading scale depends on when you entered high school" },
     {
       "type": "p",
       "runs": [
@@ -8,11 +8,11 @@
         { "text": "9-tier system", "bold": true },
         " to a ",
         { "text": "5-tier system", "bold": true },
-        ". As of 2026, ",
-        { "text": "3rd-year high schoolers (the last 9-tier cohort)", "bold": true },
+        ". ",
+        { "text": "Students who entered high school in 2024 or earlier (the last 9-tier cohort)", "bold": true },
         " and ",
-        { "text": "1st/2nd-year students (on the new 5-tier system)", "bold": true },
-        " use different scales — pick the one that matches your grade level."
+        { "text": "those who entered in 2025 or later (on the new 5-tier system)", "bold": true },
+        " use different scales — pick the one that matches your entry year."
       ]
     },
     {

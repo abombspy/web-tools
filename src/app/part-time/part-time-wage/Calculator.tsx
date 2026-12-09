@@ -20,7 +20,7 @@ function useHourField(initial: string) {
 }
 
 export default function Calculator({ minimumWage, rates }: Props) {
-  const [hourlyWage, setHourlyWage] = useState("10320");
+  const [hourlyWage, setHourlyWage] = useState(String(minimumWage));
   const base = useHourField("80");
   const overtime = useHourField("0");
   const night = useHourField("0");

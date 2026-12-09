@@ -66,8 +66,8 @@ export default function Calculator() {
               value={system}
               onChange={(e) => setSystem(e.target.value as GradeSystem)}
             >
-              <option value="5-tier">5-tier (2026 1st/2nd-year students)</option>
-              <option value="9-tier">9-tier (2026 3rd-year students)</option>
+              <option value="5-tier">5-tier (entered high school in 2025 or later)</option>
+              <option value="9-tier">9-tier (entered high school in 2024 or earlier)</option>
             </select>
           </label>
           <label className="flex flex-col gap-1 text-sm">

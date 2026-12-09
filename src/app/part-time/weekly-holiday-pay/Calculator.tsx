@@ -6,7 +6,7 @@ import ResultShareCard from "@/components/ResultShareCard";
 import { calculateWeeklyHolidayPay } from "@/lib/calculators/weekly-holiday-pay";
 
 export default function Calculator({ minimumWage }: { minimumWage: number }) {
-  const [hourlyWage, setHourlyWage] = useState("10320");
+  const [hourlyWage, setHourlyWage] = useState(String(minimumWage));
   const [scheduledWeeklyHours, setScheduledWeeklyHours] = useState("20");
   const [fullAttendance, setFullAttendance] = useState(true);
 
