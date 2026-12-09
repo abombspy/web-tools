@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { getHolidays } from "@/lib/rates";
-import { formatDate, lunarAnniversaries, lunarToSolar, solarToLunar } from "./lunar-solar-convert";
+import {
+  formatDate,
+  hasLeapMonth,
+  lunarAnniversaries,
+  lunarMonthDays,
+  lunarToSolar,
+  solarToLunar,
+} from "./lunar-solar-convert";
 
 // 공휴일 설정(config/holidays, 인사혁신처 발표)의 음력 기반 공휴일로 교차검증한다:
 // 설날 = 음력 1/1, 부처님오신날 = 음력 4/8, 추석 = 음력 8/15.
@@ -54,5 +61,14 @@ describe("lunar-solar-convert", () => {
     const adjusted = list.filter((a) => a.adjusted);
     expect(adjusted.length).toBeGreaterThan(0);
     for (const a of adjusted) expect(lunarToSolar({ year: a.lunarYear, month: 1, day: 30, leap: false })).toBeNull();
+  });
+
+  it("윤달 존재·달의 일수 자동 판별", () => {
+    expect(hasLeapMonth(2017, 5)).toBe(true);
+    expect(hasLeapMonth(2017, 4)).toBe(false);
+    expect(hasLeapMonth(2026, 5)).toBe(false);
+    expect(lunarMonthDays(1985, 1, false)).toBe(29); // 1985년 1월 30일은 없음
+    expect(lunarMonthDays(1985, 8, false)).toBeGreaterThanOrEqual(29);
+    expect(lunarMonthDays(2017, 4, true)).toBeNull();
   });
 });

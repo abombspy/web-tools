@@ -5,8 +5,8 @@
     { "type": "p", "runs": ["It uses the Korea Astronomy and Space Science Institute (KASI) calendar data. Korean and Chinese lunar calendars follow the same rules but use different reference time zones (135°E vs 120°E), so ", { "text": "the first day of a month can differ by one day in some years", "bold": true }, "."] },
     { "type": "h2", "text": "Leap months and the 30th" },
     { "type": "list", "items": [
-      ["About every three years the lunar calendar repeats a month as a ", { "text": "leap month", "bold": true }, ". When converting a leap-month date, tick \"Leap month\"; if that year has no such leap month, you will see an error."],
-      ["A lunar month has 29 or 30 days. If your lunar birthday is the 30th and that month has only 29 days in a given year, the 29th (last day) is used, as is customary."]
+      ["About every three years the lunar calendar repeats a month as a ", { "text": "leap month", "bold": true }, ". When converting from lunar to solar, a leap month appears in the month list (e.g. \"Leap month 5\") only in years that have one."],
+      ["A lunar month has 29 or 30 days, and the day list adjusts to the actual length. If your lunar birthday is the 30th and that month has only 29 days in a given year, the 29th (last day) is used, as is customary."]
     ] },
     { "type": "h2", "text": "Ganji and zodiac animal" },
     { "type": "p", "runs": ["Results include the sexagenary (ganji) year, month and day, and the ", { "text": "zodiac animal based on the Lunar New Year", "bold": true }, ". For births in January–early February this may differ from the simplified animal in the ", { "text": "Korean Age & Zodiac Calculator", "href": "/en/date-time/age-zodiac" }, "."] },

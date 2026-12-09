@@ -65,3 +65,15 @@ export function lunarAnniversaries(month: number, day: number, fromYear: number,
 
 export const formatDate = (d: DateParts) =>
   `${d.year}-${String(d.month).padStart(2, "0")}-${String(d.day).padStart(2, "0")}`;
+
+/** 그해 그 달 뒤에 윤달이 있는지(예: 2017년 5월 → 윤5월 있음) */
+export function hasLeapMonth(year: number, month: number): boolean {
+  return lunarToSolar({ year, month, day: 1, leap: true }) !== null;
+}
+
+/** 음력 한 달의 일수(29 또는 30). 그런 달이 없거나 범위 밖이면 null */
+export function lunarMonthDays(year: number, month: number, leap: boolean): 29 | 30 | null {
+  if (lunarToSolar({ year, month, day: 30, leap })) return 30;
+  if (lunarToSolar({ year, month, day: 29, leap })) return 29;
+  return null;
+}
